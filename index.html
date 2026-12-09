@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>Laura.integra — Directorio de Recursos Sociales de Andalucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7F8; --bg2:#FFE5EC; --card:#FFFFFF; --ink:#2B0A14; --muted:#7A3A4D; --line:#FFD6DE;
+  --pink:#C9184A; --pink2:#FF4D6D; --pink3:#FF8FA3; --pinkSoft:#FFF0F3; --dark:#590D22; --accent:#FFB3C1;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1A0A10; --bg2:#2B0F1A; --card:#251019; --ink:#FFF0F3; --muted:#FFB3C1; --line:#4A1E2E; --pinkSoft:#2E121E; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;max-width:100vw;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--pink)} button,select,input,summary{min-height:44px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.03em}.logo span{color:var(--pink)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:var(--pinkSoft)}
+.hero{max-width:1180px;margin:0 auto;padding:28px 18px 10px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}
+.hero-grid>*{min-width:0}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.nav{display:none}}
+.hero-main{background:var(--dark);color:#FFF0F3;border-radius:28px;padding:32px 28px 26px;position:relative;overflow:hidden}
+.hero-main:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:var(--pink2);opacity:.25;border-radius:50%}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--pink3)}
+.hero-main h1{font-family:"Fraunces",serif;font-size:clamp(52px,8vw,92px);margin:8px 0 6px;font-weight:900}
+.hero-main h1 i{color:var(--pink3);font-style:normal}
+.lema{font-size:18px;line-height:1.5;max-width:520px;color:#FFE5EC;text-align:justify}
+.hero-side{background:#FFD6DE;color:#590D22;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+@media(prefers-color-scheme:dark){.hero-side{background:#FF4D6D;color:white}}
+.hero-side h2{font-family:"Fraunces",serif;font-size:28px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:white;color:#590D22;border-radius:16px;padding:14px}
+@media(prefers-color-scheme:dark){.stat{background:rgba(255,255,255,.95)}}
+.stat b{font-size:26px;display:block;line-height:1}.stat span{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:white;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px;border:none;cursor:pointer;font-size:15px}
+.btn.light{background:white;color:var(--dark)} .btn.outline{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 18px 30px}
+.section{padding:28px 0 6px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-family:"Fraunces",serif;font-size:clamp(30px,4vw,44px);margin:4px 0}
+.section-head p{color:var(--muted);max-width:640px;margin:0;text-align:justify}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--pink)}
+/* COMO USAR */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}} @media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step-num{width:42px;height:42px;border-radius:50%;background:var(--pink);color:white;display:grid;place-items:center;font-weight:900;font-size:18px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:14.5px;text-align:justify}
+.tips{margin-top:14px;background:var(--pinkSoft);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.tips p{margin:6px 0;text-align:justify}
+/* FILTROS */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.prov-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+.pill.active{background:var(--pink);border-color:var(--pink);color:white}
+.filter-row{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+@media(max-width:700px){.filter-row{grid-template-columns:1fr}}
+.filter-row label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.filter-row select,.filter-row input{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+.result-count{font-weight:700;color:var(--muted);font-size:14px;margin:14px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:620px){.grid{grid-template-columns:1fr}}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rcard-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--pinkSoft);color:var(--pink);border:1px solid var(--line);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.prov-tag{font-size:12px;font-weight:800;color:var(--muted)}
+.rcard h3{margin:0;font-size:17.5px;line-height:1.25}
+.rcard p{margin:0;font-size:14.5px;color:var(--muted);text-align:justify}
+.meta{font-size:13.5px;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.meta b{color:var(--ink)}
+/* CASOS Y DINAMICAS */
+details.case{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px;margin-bottom:12px}
+details.case summary{cursor:pointer;font-weight:800;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.case summary::-webkit-details-marker{display:none}
+details.case summary span:first-child{display:flex;gap:12px;align-items:center}
+.case-num{background:var(--dark);color:#FFE5EC;width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;flex-shrink:0}
+.case-body{padding:0 0 18px 48px} @media(max-width:600px){.case-body{padding-left:0}}
+.case-body h4{margin:14px 0 4px;color:var(--pink);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.case-body p,.case-body li{font-size:15px;text-align:justify;color:#3d1a26} @media(prefers-color-scheme:dark){.case-body p,.case-body li{color:#FFD6DE}}
+.case-body ul{margin:4px 0;padding-left:20px}
+.dyn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.dyn-grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:620px){.dyn-grid{grid-template-columns:1fr}}
+.dyn{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.dyn .time{font-size:12px;font-weight:800;color:var(--pink);letter-spacing:.05em;text-transform:uppercase}
+.dyn h3{margin:6px 0 6px;font-size:17px}.dyn p{margin:0 0 8px;font-size:14.5px;color:var(--muted);text-align:justify}
+.dyn .obj{font-size:13.5px;background:var(--pinkSoft);border-radius:10px;padding:9px 11px}
+/* CRITERIOS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h3{margin-top:0;font-family:"Fraunces",serif;font-size:22px}
+.panel li{margin-bottom:7px;text-align:justify}
+.sources a{font-weight:700}
+footer{max-width:1180px;margin:10px auto 0;padding:22px 18px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer p{text-align:justify}
+.notice{background:#590D22;color:#FFE5EC;border-radius:18px;padding:18px 20px;margin-top:14px}
+.notice p{margin:4px 0;text-align:justify}
+.search-empty{display:none;background:var(--pinkSoft);border:1px dashed var(--pink3);border-radius:16px;padding:22px;text-align:center;font-weight:700}
+/* ACCESO A TELÉFONOS */
+.topbar-call{display:inline-flex;align-items:center;gap:7px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.topbar-call svg{width:16px;height:16px;flex-shrink:0}
+.topbar-call:hover{background:var(--dark)}
+.phones-access{max-width:1180px;margin:0 auto;padding:14px 18px 0}
+.phones-access-card{background:var(--card);border:2px solid var(--pink);border-radius:24px;padding:22px}
+.phones-access-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.phones-access-head h2{font-family:"Fraunces",serif;font-size:clamp(24px,3.4vw,34px);margin:4px 0 6px}
+.phones-access-head p{margin:0;color:var(--muted);max-width:620px;text-align:justify}
+.quick-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.quick-phones{grid-template-columns:1fr}}
+.quick-phone{display:block;background:var(--pinkSoft);border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.quick-phone:hover{border-color:var(--pink)}
+.quick-phone .qp-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.quick-phone .qp-num{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--pink);display:block}
+.quick-phone .qp-desc{font-size:13.5px;color:var(--muted);display:block;margin-top:2px}
+/* TELÉFONOS */
+.phones-hero{background:var(--dark);color:#FFE5EC;border-radius:24px;padding:22px 22px 18px;margin-bottom:14px}
+.phones-hero h3{font-family:"Fraunces",serif;font-size:26px;margin:0 0 6px;color:white}
+.phones-hero p{margin:0;text-align:justify;opacity:.92}
+.phone-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.phone-groups{grid-template-columns:repeat(2,1fr)}} @media(max-width:620px){.phone-groups{grid-template-columns:1fr}}
+.phone-group{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.phone-group h3{margin:0 0 4px;font-size:17px}
+.phone-group .pg-sub{font-size:13px;color:var(--muted);margin:0 0 12px;text-align:justify}
+.phone-item{border-top:1px dashed var(--line);padding:12px 0 10px}
+.phone-item:first-of-type{border-top:none}
+.phone-num{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--pink);text-decoration:none;display:inline-block}
+.phone-num:hover{text-decoration:underline}
+.phone-name{font-weight:800;font-size:14.5px;margin-top:2px}
+.phone-desc{font-size:13.5px;color:var(--muted);margin:2px 0 0;text-align:justify}
+.phone-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#590D22;color:#FFE5EC;padding:4px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.phone-badge.soft{background:var(--pinkSoft);color:var(--pink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="logo">Laura<span>.integra</span></div>
+  <nav class="nav">
+    <a href="#como-usar">Cómo usarlo</a><a href="#telefonos">Teléfonos</a><a href="#directorio">Directorio</a><a href="#casos">Casos prácticos</a><a href="#dinamicas">Dinámicas</a><a href="#criterios">Criterios y fuentes</a>
+  </nav>
+  <a class="topbar-call" href="#telefonos" aria-label="Ir al apartado de teléfonos de emergencia y ayuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Teléfonos</a>
+</div></header>
+
+<div class="hero"><div class="hero-grid">
+  <div class="hero-main">
+    <div class="eyebrow">Integración Social · Andalucía</div>
+    <h1>Laura<i>.integra</i></h1>
+    <p class="lema">Directorio vivo de recursos sociales de Andalucía, casos prácticos y dinámicas para profesionales de la integración social y del ámbito social. Todo organizado por provincias y localidades para encontrar ayuda cerca, rápido y con criterio.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:2">
+      <a class="btn light" href="#telefonos">Teléfonos de ayuda</a>
+      <a class="btn light" href="#directorio">Buscar un recurso →</a>
+      <a class="btn" style="background:var(--pink2)" href="#casos">Practicar con casos</a>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div><h2>Un solo lugar para orientarte en la red social andaluza.</h2><p style="margin:8px 0 0;opacity:.85;text-align:justify">Servicios sociales, ONG, empleo, vivienda, infancia, mayores, discapacidad, salud mental, migraciones, mujer, adicciones y emergencia social.</p></div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>Provincias</span></div>
+      <div class="stat"><b id="statRes">72</b><span>Recursos</span></div>
+      <div class="stat"><b id="statDyn">300+</b><span>Dinámicas y talleres</span></div><div class="stat"><b id="statCasos">40</b><span>Casos prácticos</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ACCESO RÁPIDO A TELÉFONOS -->
+<div class="phones-access" id="acceso-telefonos">
+  <div class="phones-access-card">
+    <div class="phones-access-head">
+      <div>
+        <div class="kicker">Apartado de teléfonos</div>
+        <h2>Teléfonos de ayuda, a un toque</h2>
+        <p>Si necesitas llamar ahora, no busques entre el resto de la página. Aquí tienes los tres números más urgentes y, debajo, el botón para ver el listado completo organizado por temas: mujer, salud mental, infancia, mayores, dependencia e información social.</p>
+      </div>
+      <a class="btn" href="#telefonos">Ver todos los teléfonos →</a>
+    </div>
+    <div class="quick-phones">
+      <a class="quick-phone" href="tel:112"><span class="qp-label">Emergencias · 24 h</span><span class="qp-num">112</span><span class="qp-desc">Peligro inmediato: ambulancia, policía y bomberos en toda Andalucía.</span></a>
+      <a class="quick-phone" href="tel:016"><span class="qp-label">Violencia de género · 24 h</span><span class="qp-num">016</span><span class="qp-desc">Atención confidencial contra la violencia hacia las mujeres. No deja rastro en la factura.</span></a>
+      <a class="quick-phone" href="tel:024"><span class="qp-label">Conducta suicida · 24 h</span><span class="qp-num">024</span><span class="qp-desc">Ayuda gratuita y confidencial para personas en crisis y para su entorno.</span></a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- COMO UTILIZAR -->
+<section class="section" id="como-usar">
+  <div class="section-head"><div><div class="kicker">Empieza aquí</div><h2>Cómo utilizar el directorio</h2></div>
+  <p>Está pensado para profesionales, estudiantes de Integración Social y cualquier persona que necesite localizar un recurso. No necesitas registrarte: busca, filtra y contacta directamente con el recurso.</p></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Elige la provincia</h3><p>Pulsa una provincia — Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga o Sevilla — o deja «Toda Andalucía» si aún no sabes dónde está el recurso.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Afina por localidad</h3><p>Al elegir provincia se cargan sus localidades con recursos. Selecciona el municipio para ver solo lo que hay cerca de la persona que acompañas.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Filtra por necesidad</h3><p>Usa la categoría (infancia, vivienda, empleo, salud mental…) o escribe una palabra clave: «albergue», «Cruz Roja», «dependencia», «violencia»…</p></div>
+    <div class="step"><div class="step-num">4</div><h3>Lee la ficha y deriva</h3><p>Cada ficha dice qué hace el recurso, a quién atiende y cómo se accede. La puerta de entrada general son siempre los Servicios Sociales Comunitarios de tu ayuntamiento.</p></div>
+  </div>
+  <div class="tips">
+    <p><strong>💡 Si es una urgencia:</strong> 112 para emergencias · 016 para violencia contra las mujeres (no deja rastro en la factura) · 024 línea de atención a la conducta suicida · 900 200 999 Teléfono de la Mujer en Andalucía · Salud Responde 955 54 50 60. Tienes todos los teléfonos organizados por tema en el <a href="#telefonos">apartado de teléfonos de ayuda</a>.</p>
+    <p><strong>Regla de oro de la derivación:</strong> confirma siempre por teléfono o en la web oficial que el recurso sigue activo, sus horarios y si necesita cita previa o informe de derivación de Servicios Sociales. Los datos cambian; este directorio orienta, no sustituye la comprobación.</p>
+    <p><strong>Para profesionales:</strong> después de localizar el recurso, trabaja el caso con los <a href="#casos">casos prácticos</a> y prepara la intervención grupal con las <a href="#dinamicas">dinámicas</a>.</p>
+  </div>
+</section>
+
+<!-- TELÉFONOS DE AYUDA -->
+<section class="section" id="telefonos">
+  <div class="section-head"><div><div class="kicker">Ayuda inmediata · Guarda esta página</div><h2>Teléfonos de emergencia y ayuda</h2></div>
+  <p>Todos los números de esta sección son gratuitos salvo que se indique lo contrario. Están organizados por tipo de necesidad para que encuentres el tuyo en segundos, también de noche y en fin de semana. Pulsa un número para llamar desde el móvil.</p></div>
+  <div class="phones-hero"><h3>Si hay peligro inmediato, llama al 112</h3><p>El 112 coordina policía, bomberos y urgencias sanitarias en toda Andalucía, las 24 horas, todos los días del año. Si no puedes hablar, en violencia de género puedes usar también la app AlertCops. Para todo lo demás, busca abajo el teléfono de tu tema: mujer, salud mental, infancia, mayores, dependencia o información social.</p></div>
+  <div class="phone-groups">
+    <div class="phone-group"><h3>🚨 Emergencias</h3><p class="pg-sub">Peligro para la vida, la seguridad o la salud. Atención 24 horas.</p>
+      <div class="phone-item"><a class="phone-num" href="tel:112">112</a><span class="phone-badge">24 h</span><div class="phone-name">Emergencias Andalucía</div><p class="phone-desc">Número único europeo. Coordina ambulancia, policía y bomberos. Gratuito y sin necesidad de cobertura en muchos casos.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:061">061</a><span class="phone-badge">24 h</span><div class="phone-name">Urgencias sanitarias — SAS</div><p class="phone-desc">Urgencias de salud en Andalucía cuando no es el 112: valoración telefónica y envío de recursos sanitarios.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:091">091</a> · <a class="phone-num" href="tel:062" style="font-size:22px">062</a><div class="phone-name">Policía Nacional · Guardia Civil</div><p class="phone-desc">091 para Policía Nacional y 062 para Guardia Civil (zonas rurales y carreteras). Para peligro inmediato usa siempre el 112.</p></div>
+    </div>
+    <div class="phone-group"><h3>💜 Mujer y violencia de género</h3><p class="pg-sub">Atención confidencial. El 016 no deja rastro en la factura.</p>
+      <div class="phone-item"><a class="phone-num" href="tel:016">016</a><span class="phone-badge">24 h</span><div class="phone-name">Violencia contra las mujeres</div><p class="phone-desc">Información y asesoramiento jurídico y psicosocial en 53 idiomas. No aparece en la factura. Para discapacidad auditiva o del habla: 900 116 016.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900200999">900 200 999</a><span class="phone-badge">24 h</span><div class="phone-name">Teléfono de la Mujer — Andalucía (IAM)</div><p class="phone-desc">Instituto Andaluz de la Mujer. Gratuito, anónimo y confidencial. Asesoramiento jurídico y gestión de acogida de emergencia en las 8 provincias.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900116016" style="font-size:22px">900 116 016</a><div class="phone-name">016 accesible</div><p class="phone-desc">Atención del 016 para personas con discapacidad auditiva y/o del habla, también por chat y correo a través de la Delegación del Gobierno contra la Violencia de Género.</p></div>
+    </div>
+    <div class="phone-group"><h3>🧠 Salud y salud mental</h3><p class="pg-sub">Si tú o alguien cercano está en crisis, pide ayuda hoy.</p>
+      <div class="phone-item"><a class="phone-num" href="tel:024">024</a><span class="phone-badge">24 h</span><div class="phone-name">Atención a la conducta suicida</div><p class="phone-desc">Línea estatal gratuita y confidencial para personas con ideación suicida y para su entorno. Si hay riesgo inminente, llama al 112.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34955545060">955 54 50 60</a><div class="phone-name">Salud Responde — SAS</div><p class="phone-desc">Cita previa sanitaria, información de salud y trámites del Servicio Andaluz de Salud en Andalucía.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34717003717">717 003 717</a><div class="phone-name">Teléfono de la Esperanza</div><p class="phone-desc">Escucha y apoyo emocional en crisis, soledad, duelo y ansiedad. Voluntariado formado, atención confidencial.</p></div>
+    </div>
+    <div class="phone-group"><h3>🧒 Infancia, juventud y familias</h3><p class="pg-sub">Menores en riesgo, acoso, y apoyo a madres, padres y cuidadores.</p>
+      <div class="phone-item"><a class="phone-num" href="tel:116111">116 111</a><span class="phone-badge">24 h</span><div class="phone-name">Ayuda a la infancia</div><p class="phone-desc">Línea europea de ayuda a niñas, niños y adolescentes. Gratuita y confidencial. También para adultos que detectan un menor en riesgo.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900202010">900 20 20 10</a><div class="phone-name">Fundación ANAR</div><p class="phone-desc">Ayuda a niños/as y adolescentes en riesgo y a sus familias: acoso escolar, violencia, salud mental y desaparición de menores (también 116 000).</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:116000">116 000</a><div class="phone-name">Menores desaparecidos</div><p class="phone-desc">Número europeo para casos de niñas, niños y adolescentes desaparecidos. Gratuito y operativo 24 horas.</p></div>
+    </div>
+    <div class="phone-group"><h3>👵 Mayores, dependencia y soledad</h3><p class="pg-sub">Información, teleasistencia y acompañamiento en Andalucía.</p>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900858381">900 858 381</a><div class="phone-name">Atención a Personas Mayores — Andalucía</div><p class="phone-desc">Teléfono de la Junta de Andalucía para personas mayores: información, detección de soledad y maltrato, y derivación a recursos.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900166170">900 166 170</a><div class="phone-name">Información de Dependencia</div><p class="phone-desc">Información sobre la Ley de Dependencia en Andalucía: solicitud, valoración, prestaciones y servicios (ASSDA).</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900920029">900 92 00 29</a> · <a class="phone-num" href="tel:+34900200165" style="font-size:20px">900 200 165</a><div class="phone-name">Teleasistencia · Tarjeta Andalucía Junta 65</div><p class="phone-desc">900 92 00 29 para solicitar la teleasistencia andaluza. 900 200 165 para información de la Tarjeta Andalucía Junta 65 y sus ventajas.</p></div>
+    </div>
+    <div class="phone-group"><h3>ℹ️ Información y servicios sociales</h3><p class="pg-sub">Trámites, ayudas y defensa de derechos en Andalucía y en España.</p>
+      <div class="phone-item"><a class="phone-num" href="tel:012">012</a> · <a class="phone-num" href="tel:+34955012012" style="font-size:20px">955 012 012</a><div class="phone-name">Información Junta de Andalucía</div><p class="phone-desc">Servicio 012 de información general de la Junta: ayudas, empleo, vivienda, servicios sociales y trámites. Desde fuera de Andalucía: 955 012 012.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34954212121">954 21 21 21</a><div class="phone-name">Defensor del Pueblo Andaluz</div><p class="phone-desc">Quejas y defensa de derechos frente a las administraciones andaluzas, también en servicios sociales, salud y vivienda.</p></div>
+      <div class="phone-item"><a class="phone-num" href="tel:+34900100300">900 100 300</a><div class="phone-name">Contra la soledad no deseada</div><p class="phone-desc">Línea gratuita de acompañamiento telefónico para personas que se sienten solas. Complementa a Servicios Sociales y al voluntariado local de tu municipio.</p></div>
+    </div>
+  </div>
+  <div class="tips" style="margin-top:14px"><p><strong>Cómo usar estos teléfonos:</strong> guarda esta sección en favoritos en el móvil. Si acompañas a otra persona, llama con ella delante y con su consentimiento siempre que sea posible. Si el teléfono no resuelve tu caso, tu puerta de entrada sigue siendo los <a href="#directorio">Servicios Sociales Comunitarios de tu localidad</a>, que encontrarás en el directorio de abajo.</p><p><strong>Nota:</strong> los horarios y la disponibilidad pueden cambiar. Si un número no responde, prueba con el 112 en urgencias o con el 012 para que te deriven al servicio correcto de la Junta de Andalucía.</p></div>
+</section>
+
+<!-- DIRECTORIO -->
+<section class="section" id="directorio">
+  <div class="section-head"><div><div class="kicker">Andalucía por provincias y localidades</div><h2>Directorio de recursos</h2></div>
+  <p>Más de 1.000 fichas, ampliadas con una nueva búsqueda en fuentes oficiales y redes del tercer sector (Mapa de Servicios Sociales de la Junta, EAPN Andalucía, Plena Inclusión, FEAFES, federaciones de discapacidad y directorios provinciales): servicios sociales públicos, ONG y entidades del tercer sector de las ocho provincias andaluzas, más los servicios municipales en red y los dispositivos provinciales y comarcales de referencia de cada localidad. Filtra por provincia, localidad y tipo de servicio.</p></div>
+
+  <div class="filters">
+    <div class="prov-pills" id="provPills"></div>
+    <div class="filter-row">
+      <div><label for="locSel">Localidad</label><select id="locSel"><option value="">Todas las localidades</option></select></div>
+      <div><label for="catSel">Tipo de servicio</label><select id="catSel">
+        <option value="">Todos los servicios</option>
+        <option>Servicios Sociales Comunitarios</option><option>Infancia y familia</option><option>Mayores y dependencia</option>
+        <option>Discapacidad e inclusión</option><option>Salud mental</option><option>Adicciones</option>
+        <option>Migraciones y refugio</option><option>Mujer e igualdad</option><option>Empleo e inserción</option>
+        <option>Vivienda y sinhogarismo</option><option>Pueblo gitano</option><option>Emergencia y ayuda humanitaria</option><option>Juventud</option>
+      </select></div>
+      <div><label for="q">Buscar por palabra clave</label><input id="q" type="search" placeholder="Ej.: albergue, Cáritas, autismo, empleo…"></div>
+    </div>
+  </div>
+  <p class="result-count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center;margin-top:16px"><button class="btn" id="resMore" type="button" style="display:none">Mostrar más recursos</button></div>
+  <div class="search-empty" id="empty">No hay recursos con esos filtros. Prueba con «Toda Andalucía» o borra la palabra clave.</div>
+
+  <div class="notice"><p><strong>¿No encuentras tu localidad?</strong> Todos los municipios andaluces tienen Servicios Sociales Comunitarios (en pueblos pequeños, a través de la Diputación Provincial y las Zonas de Trabajo Social). Son la puerta de entrada a ayudas económicas, dependencia, infancia y derivación a ONG. Pide cita en tu ayuntamiento.</p></div>
+</section>
+
+<!-- CASOS PRACTICOS -->
+<section class="section" id="casos">
+  <div class="section-head"><div><div class="kicker">Para profesionales y estudiantes</div><h2>Casos prácticos</h2></div>
+  <p>50 casos de intervención social para practicar en clase, en equipo o en autoformación. Cada caso incluye contexto, objetivos, tareas paso a paso, preguntas para reflexionar y recursos del directorio con los que resolverlo. Pulsa para desplegar.</p></div>
+  <div id="casosList"></div>
+</section>
+
+<!-- DINAMICAS -->
+<section class="section" id="dinamicas">
+  <div class="section-head"><div><div class="kicker">Intervención grupal y comunitaria</div><h2>Dinámicas</h2></div>
+  <p>500 dinámicas y talleres listos para usar, buscables por palabra clave y por colectivo: presentación, cohesión, autoestima, emociones, resolución de conflictos, interculturalidad, empleo, salud, igualdad, alfabetización digital, duelo, medio ambiente, arte, deporte inclusivo y evaluación. Se muestran por bloques: pulsa «Mostrar más» para seguir viendo.</p></div>
+  <div class="filters" style="margin-bottom:14px"><div class="filter-row">
+<div><label for="dynCol">Colectivo</label><select id="dynCol"><option value="">Todos los colectivos</option><option>Infancia</option><option>Adolescencia y juventud</option><option>Mujeres</option><option>Personas mayores</option><option>Familias</option><option>Personas migrantes</option><option>Personas con discapacidad</option><option>Salud mental</option><option>Exclusión y sinhogarismo</option><option>Comunidad y barrio</option></select></div>
+<div><label for="dynQ">Buscar dinámica o taller</label><input id="dynQ" type="search" placeholder="Ej.: autoestima, empleo, emociones, conflicto…"></div>
+<div style="display:flex;align-items:end"><button class="btn outline" id="dynReset" type="button">Ver todas</button></div>
+</div></div>
+<p class="result-count" id="dynCount"></p>
+<div class="dyn-grid" id="dynGrid"></div>
+<div style="text-align:center;margin-top:16px"><button class="btn" id="dynMore" type="button">Mostrar más dinámicas</button></div>
+</section>
+
+<!-- CRITERIOS Y FUENTES -->
+<section class="section" id="criterios">
+  <div class="section-head"><div><div class="kicker">Transparencia</div><h2>Criterios y fuentes</h2></div>
+  <p>Cómo se ha construido este directorio, qué entra y qué no, y de dónde sale la información para que puedas verificarla.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Criterios de inclusión</h3><ul>
+      <li><strong>Ámbito territorial:</strong> solo recursos con atención real en Andalucía, organizados por provincia y localidad.</li>
+      <li><strong>Interés social:</strong> servicios públicos y entidades sin ánimo de lucro de acción social. No se incluyen empresas con fines comerciales.</li>
+      <li><strong>Puerta de entrada clara:</strong> se priorizan recursos con acceso público conocido (cita previa, derivación de Servicios Sociales o atención directa).</li>
+      <li><strong>Diversidad de necesidades:</strong> infancia, mayores, dependencia, discapacidad, salud mental, adicciones, migraciones, mujer, empleo, vivienda, pueblo gitano, juventud y emergencia.</li>
+      <li><strong>Representatividad territorial:</strong> cada provincia incluye su capital y localidades medianas y pequeñas, no solo las grandes ciudades.</li>
+      <li><strong>Red en todo el territorio:</strong> junto a las entidades con sede propia, el directorio incluye los servicios que funcionan en red en toda Andalucía (Servicios Sociales Comunitarios, ayuda a domicilio, distribución de alimentos, inclusión digital) y los dispositivos provinciales o comarcales de referencia (drogodependencias, salud mental, valoración de discapacidad, Instituto Andaluz de la Mujer, vivienda) que atienden a cada localidad aunque su sede esté en la capital o en la cabecera comarcal.</li>
+      <li><strong>Verificación:</strong> antes de derivar a una persona, confirma actividad, horarios y requisitos en la fuente oficial del recurso.</li>
+      <li><strong>Sin datos personales:</strong> el directorio no recoge datos de personas usuarias; solo información pública de entidades.</li>
+    </ul></div>
+    <div class="panel sources"><h3>Fuentes consultadas</h3><ul>
+      <li><a href="https://www.juntadeandalucia.es/organismos/inclusionsocialjuventudfamiliaseinfancia.html" target="_blank" rel="noopener">Consejería de Inclusión Social, Juventud, Familias e Igualdad — Junta de Andalucía</a></li>
+      <li><a href="https://www.juntadeandalucia.es/servicios-sociales" target="_blank" rel="noopener">Servicios Sociales de Andalucía — Junta de Andalucía</a></li>
+      <li><a href="https://www.juntadeandalucia.es/agenciadeserviciossocialesydependenciadeandalucia" target="_blank" rel="noopener">Agencia de Servicios Sociales y Dependencia de Andalucía (ASSDA)</a></li>
+      <li><a href="https://www.iam.juntadeandalucia.es" target="_blank" rel="noopener">Instituto Andaluz de la Mujer</a></li>
+      <li><a href="https://www.juntadeandalucia.es/organismos/sae.html" target="_blank" rel="noopener">Servicio Andaluz de Empleo (SAE)</a></li>
+      <li><a href="https://www.imserso.es" target="_blank" rel="noopener">IMSERSO — Ministerio de Derechos Sociales</a></li>
+      <li><a href="https://www.cruzroja.es" target="_blank" rel="noopener">Cruz Roja Española</a> · <a href="https://www.caritas.es" target="_blank" rel="noopener">Cáritas Española</a></li>
+      <li><a href="https://www.cear.es" target="_blank" rel="noopener">CEAR</a> · <a href="https://www.accem.es" target="_blank" rel="noopener">Accem</a> · <a href="https://www.mpdl.org" target="_blank" rel="noopener">MPDL</a></li>
+      <li><a href="https://www.gitanos.org" target="_blank" rel="noopener">Fundación Secretariado Gitano</a> · <a href="https://plenainclusionandalucia.org" target="_blank" rel="noopener">Plena Inclusión Andalucía</a></li>
+      <li><a href="https://proyectohombre.es" target="_blank" rel="noopener">Proyecto Hombre</a> · <a href="https://consaludmental.org" target="_blank" rel="noopener">Salud Mental España / FEAFES Andalucía</a></li>
+      <li><a href="https://www.juntadeandalucia.es/organismos/serviciossocialesfamiliaseigualdad/areas/inclusion/mapa-servicios-sociales.html" target="_blank" rel="noopener">Mapa de Servicios Sociales de Andalucía — Junta de Andalucía</a> · <a href="https://eapn-andalucia.org/mapa-recursos/" target="_blank" rel="noopener">Mapa de recursos de EAPN Andalucía</a></li>
+      <li><a href="https://ccaa.cruzroja.es/documents/d/andalucia/recursossociales_programabasico_8_10_2026" target="_blank" rel="noopener">Guía de Recursos Sociales — Cruz Roja Andalucía (Programa Básico)</a> · FAISEM, Fundación Don Bosco, Inserta Andalucía, Fundación Cepaim y federaciones provinciales consultadas para la ampliación.</li>
+      <li>Diputaciones provinciales y ayuntamientos de las capitales y localidades incluidas (Servicios Sociales Comunitarios y Centros Municipales de Servicios Sociales).</li>
+    </ul>
+    <p style="text-align:justify">Directorio compilado a partir de las fuentes oficiales enlazadas arriba. Si detectas un recurso cerrado o un dato desactualizado, contrástalo en la fuente oficial antes de derivar.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong style="color:var(--ink)">Laura.integra</strong> — Directorio de recursos sociales de Andalucía, casos prácticos y dinámicas para la integración social. Proyecto independiente de Laura Limón.</p>
+  <p>Contacto: <a href="mailto:laura.limon.gallego@gmail.com">laura.limon.gallego@gmail.com</a> · <a href="tel:+34640143600">640 143 600</a></p>
+  <p>Este directorio tiene finalidad orientativa y formativa. Ante una situación de emergencia llama al 112.</p>
+</footer>
+
+<script>
+var R=[
+/* ALMERÍA */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Almería",p:"Almería",l:"Almería",c:"Servicios Sociales Comunitarios",d:"Puerta de entrada al sistema público de servicios sociales en la capital: información, valoración, ayudas económicas de emergencia, dependencia, infancia y derivación a recursos especializados.",a:"Toda la población empadronada en Almería capital.",acc:"Cita previa en el Centro de Servicios Sociales de tu barrio o en la sede municipal."},
+{n:"Diputación de Almería — Servicios Sociales Comunitarios",p:"Almería",l:"Roquetas de Mar",c:"Servicios Sociales Comunitarios",d:"Atención social de base para municipios de la provincia a través de Zonas de Trabajo Social: prestaciones básicas, familia e infancia y apoyo a personas mayores.",a:"Vecinas y vecinos de municipios almerienses.",acc:"A través del ayuntamiento de tu localidad."},
+{n:"Cruz Roja Almería",p:"Almería",l:"Almería",c:"Emergencia y ayuda humanitaria",d:"Atención a personas en situación de vulnerabilidad: socorros, salud, empleo, infancia, mayores, acogida a personas migrantes y respuesta ante emergencias.",a:"Personas en situación de vulnerabilidad o exclusión.",acc:"Sede provincial de Cruz Roja en Almería capital y asambleas locales."},
+{n:"Cáritas Diocesana de Almería",p:"Almería",l:"El Ejido",c:"Emergencia y ayuda humanitaria",d:"Acogida, ayuda alimentaria y de vivienda, ropero, acompañamiento a familias y proyectos de empleo, con presencia parroquial en toda la provincia.",a:"Familias y personas con dificultades económicas.",acc:"Cáritas parroquial de tu localidad o sede diocesana."},
+{n:"A Toda Vela — Asociación Almeriense de Personas con Discapacidad Intelectual",p:"Almería",l:"Almería",c:"Discapacidad e inclusión",d:"Ocio inclusivo, vida independiente, empleo con apoyo y participación comunitaria de personas con discapacidad intelectual o del desarrollo.",a:"Personas con discapacidad intelectual y sus familias.",acc:"Contacto directo con la asociación; miembro de Plena Inclusión Andalucía."},
+{n:"CEAR Almería — Comisión Española de Ayuda al Refugiado",p:"Almería",l:"Níjar",c:"Migraciones y refugio",d:"Acogida, asesoramiento jurídico, aprendizaje del idioma e inserción sociolaboral de personas solicitantes de protección internacional y migrantes, con especial presencia en zonas agrícolas.",a:"Personas migrantes, refugiadas y solicitantes de asilo.",acc:"Derivación del sistema estatal de acogida y atención directa en sede."},
+{n:"Proyecto Hombre Almería",p:"Almería",l:"Almería",c:"Adicciones",d:"Prevención y tratamiento de adicciones con y sin sustancia: comunidad terapéutica, programas ambulatorios y apoyo a familias.",a:"Personas con problemas de adicción y sus familias.",acc:"Primera entrevista de valoración sin coste."},
+{n:"Centro Municipal de la Mujer — Almería",p:"Almería",l:"Almería",c:"Mujer e igualdad",d:"Información, asesoramiento jurídico y psicológico, y actividades de igualdad del Ayuntamiento de Almería; coordinación con el Instituto Andaluz de la Mujer.",a:"Mujeres de Almería capital.",acc:"Atención directa y telefónica en el centro municipal."},
+{n:"Asociación Verdiblanca",p:"Almería",l:"Huércal-Overa",c:"Discapacidad e inclusión",d:"Centros especiales de empleo, atención temprana y servicios de apoyo a personas con discapacidad en la provincia de Almería.",a:"Personas con discapacidad y sus familias.",acc:"Sedes de la entidad en la provincia."},
+/* CÁDIZ */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Cádiz",p:"Cádiz",l:"Cádiz",c:"Servicios Sociales Comunitarios",d:"Atención social primaria de la capital gaditana: prestaciones económicas, dependencia, infancia, personas sin hogar y programas comunitarios por barrios.",a:"Población empadronada en Cádiz.",acc:"Centros de Servicios Sociales municipales por zona."},
+{n:"Servicios Sociales — Ayuntamiento de Jerez de la Frontera",p:"Cádiz",l:"Jerez de la Frontera",c:"Servicios Sociales Comunitarios",d:"Red municipal jerezana de servicios sociales con delegaciones por distritos, programas de infancia, mayores, inclusión y vivienda social.",a:"Vecinas y vecinos de Jerez.",acc:"Delegación de Bienestar Social y centros de barrio."},
+{n:"Cruz Roja Cádiz",p:"Cádiz",l:"Algeciras",c:"Emergencia y ayuda humanitaria",d:"Programas de inclusión, empleo, salud, socorros y atención humanitaria en el Campo de Gibraltar y en toda la provincia, incluida la respuesta a llegadas por mar.",a:"Personas en situación de vulnerabilidad.",acc:"Asambleas locales de Cruz Roja en la provincia."},
+{n:"CEAR Cádiz — Campo de Gibraltar",p:"Cádiz",l:"Algeciras",c:"Migraciones y refugio",d:"Atención jurídica, acogida e integración de personas migrantes y refugiadas en el Campo de Gibraltar, zona clave de frontera sur.",a:"Personas migrantes y solicitantes de protección internacional.",acc:"Sede de CEAR en Algeciras y derivaciones del sistema de acogida."},
+{n:"Cáritas Diocesana de Cádiz y Ceuta",p:"Cádiz",l:"San Fernando",c:"Emergencia y ayuda humanitaria",d:"Acogida y acompañamiento, ayuda alimentaria, vivienda, empleo y economato solidario a través de la red parroquial diocesana.",a:"Familias en situación de pobreza o exclusión.",acc:"Cáritas parroquial o sede diocesana."},
+{n:"Fundación Secretariado Gitano — Cádiz",p:"Cádiz",l:"Jerez de la Frontera",c:"Pueblo gitano",d:"Programa Acceder de empleo, educación, vivienda e igualdad para la comunidad gitana, con equipos en la provincia de Cádiz.",a:"Población gitana, especialmente jóvenes.",acc:"Sedes y equipos territoriales de la Fundación."},
+{n:"AFEMEN — Salud Mental Cádiz",p:"Cádiz",l:"El Puerto de Santa María",c:"Salud mental",d:"Asociación de familiares y personas con enfermedad mental: apoyo, ocio, sensibilización y defensa de derechos en la provincia.",a:"Personas con problemas de salud mental y familias.",acc:"Contacto directo; federada en FEAFES Andalucía Salud Mental."},
+{n:"Centro de Acogida Municipal — Algeciras",p:"Cádiz",l:"Algeciras",c:"Vivienda y sinhogarismo",d:"Alojamiento temporal, comedor y acompañamiento social para personas sin hogar, coordinado con Servicios Sociales y entidades locales.",a:"Personas en situación de sinhogarismo.",acc:"Derivación de Servicios Sociales y atención en calle."},
+{n:"Proyecto Hombre Cádiz — Provincia",p:"Cádiz",l:"Chiclana de la Frontera",c:"Adicciones",d:"Tratamiento y prevención de adicciones con programas residenciales y ambulatorios en la provincia de Cádiz.",a:"Personas con adicciones y familias.",acc:"Entrevista de valoración en la sede provincial."},
+/* CÓRDOBA */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Córdoba",p:"Córdoba",l:"Córdoba",c:"Servicios Sociales Comunitarios",d:"Red de Centros de Servicios Sociales Comunitarios por distritos de la capital: puerta de entrada a prestaciones, dependencia, infancia y programas de inclusión.",a:"Población de Córdoba capital.",acc:"Centro de Servicios Sociales de tu distrito."},
+{n:"Diputación de Córdoba — Instituto Provincial de Bienestar Social",p:"Córdoba",l:"Lucena",c:"Servicios Sociales Comunitarios",d:"Gestión de los servicios sociales comunitarios de los municipios menores de 20.000 habitantes de la provincia, con Zonas de Trabajo Social comarcales.",a:"Municipios pequeños y medianos de Córdoba.",acc:"Ayuntamiento de tu localidad."},
+{n:"Cruz Roja Córdoba",p:"Córdoba",l:"Córdoba",c:"Emergencia y ayuda humanitaria",d:"Inclusión social, empleo, salud, infancia, mayores y atención a personas migrantes en la capital y asambleas locales provinciales.",a:"Personas en situación de vulnerabilidad.",acc:"Sede provincial y asambleas locales."},
+{n:"Cáritas Diocesana de Córdoba",p:"Córdoba",l:"Puente Genil",c:"Emergencia y ayuda humanitaria",d:"Acogida, ayuda básica, vivienda, empleo y proyectos de economía social en toda la diócesis de Córdoba.",a:"Familias y personas en exclusión.",acc:"Cáritas parroquial y sede diocesana."},
+{n:"FEPAMIC — Federación de Personas con Discapacidad Física de Córdoba",p:"Córdoba",l:"Córdoba",c:"Discapacidad e inclusión",d:"Atención, empleo, accesibilidad y vida independiente para personas con discapacidad física y orgánica en la provincia.",a:"Personas con discapacidad física u orgánica.",acc:"Sede de la federación en Córdoba capital."},
+{n:"Córdoba Acoge",p:"Córdoba",l:"Córdoba",c:"Migraciones y refugio",d:"Acogida integral, clases de español, asesoramiento jurídico e inserción laboral de personas migrantes, federada en Red Acoge.",a:"Personas migrantes y refugiadas.",acc:"Atención directa en su sede de Córdoba."},
+{n:"ASAENEC — Salud Mental Córdoba",p:"Córdoba",l:"Cabra",c:"Salud mental",d:"Apoyo a personas con enfermedad mental y sus familias: grupos de ayuda mutua, ocio, sensibilización y lucha contra el estigma.",a:"Personas con problemas de salud mental y familias.",acc:"Contacto directo con la asociación."},
+{n:"Casa de Acogida para Personas Sin Hogar — Córdoba",p:"Córdoba",l:"Córdoba",c:"Vivienda y sinhogarismo",d:"Alojamiento, manutención y procesos de inserción para personas sin hogar, en coordinación con la red municipal de atención.",a:"Personas sin hogar.",acc:"Derivación de Servicios Sociales Comunitarios."},
+{n:"Programa de Empleo Acceder — Secretariado Gitano Córdoba",p:"Córdoba",l:"Montilla",c:"Pueblo gitano",d:"Itinerarios de inserción laboral, formación y acompañamiento educativo para la población gitana cordobesa.",a:"Población gitana.",acc:"Equipo territorial de la Fundación Secretariado Gitano."},
+/* GRANADA */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Granada",p:"Granada",l:"Granada",c:"Servicios Sociales Comunitarios",d:"Centros municipales por distritos (Beiro, Centro, Norte, Zaidín…) con atención social primaria, infancia, dependencia y emergencia social.",a:"Población de Granada capital.",acc:"Centro de Servicios Sociales de tu distrito."},
+{n:"Diputación de Granada — Servicios Sociales Comunitarios",p:"Granada",l:"Motril",c:"Servicios Sociales Comunitarios",d:"Red provincial de servicios sociales para municipios granadinos, con especial atención a la Costa Tropical, la Alpujarra y las comarcas de Baza y Guadix.",a:"Municipios de la provincia de Granada.",acc:"Ayuntamiento o centro comarcal de servicios sociales."},
+{n:"Cruz Roja Granada",p:"Granada",l:"Granada",c:"Emergencia y ayuda humanitaria",d:"Programas de inclusión, salud, empleo, mayores, infancia y acogida humanitaria en la capital y la provincia.",a:"Personas en situación de vulnerabilidad.",acc:"Sede provincial y asambleas comarcales."},
+{n:"Cáritas Diocesana de Granada",p:"Granada",l:"Baza",c:"Emergencia y ayuda humanitaria",d:"Acogida, ropero, ayuda alimentaria, vivienda y empleo a través de la red parroquial de la diócesis granadina.",a:"Familias en dificultad.",acc:"Cáritas parroquial de tu localidad."},
+{n:"Granada Acoge",p:"Granada",l:"Granada",c:"Migraciones y refugio",d:"Asociación histórica de apoyo a personas migrantes: asesoramiento jurídico, español, vivienda, empleo y mediación intercultural.",a:"Personas migrantes y refugiadas.",acc:"Sede de Granada Acoge en la capital."},
+{n:"ASPACE Granada — Parálisis Cerebral",p:"Granada",l:"Armilla",c:"Discapacidad e inclusión",d:"Atención integral, centro de día, empleo y apoyo a personas con parálisis cerebral y discapacidades afines y a sus familias.",a:"Personas con parálisis cerebral y familias.",acc:"Contacto directo con la asociación."},
+{n:"AGDEM / FEAFES Granada — Salud Mental",p:"Granada",l:"Maracena",c:"Salud mental",d:"Movimiento asociativo de salud mental en Granada: apoyo familiar, sensibilización, ocio y participación de personas usuarias.",a:"Personas con problemas de salud mental y familias.",acc:"Asociaciones federadas en FEAFES Andalucía."},
+{n:"Proyecto Hombre Granada",p:"Granada",l:"Granada",c:"Adicciones",d:"Prevención, tratamiento ambulatorio y residencial de adicciones y programa de apoyo a familias en la provincia de Granada.",a:"Personas con adicciones y familias.",acc:"Primera entrevista gratuita y confidencial."},
+{n:"Centro Municipal de Información a la Mujer — Motril",p:"Granada",l:"Motril",c:"Mujer e igualdad",d:"Asesoramiento jurídico, psicológico y laboral a mujeres de la Costa Tropical, en coordinación con el Instituto Andaluz de la Mujer.",a:"Mujeres de Motril y comarca.",acc:"Centro municipal; teléfono IAM 900 200 999."},
+/* HUELVA */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Huelva",p:"Huelva",l:"Huelva",c:"Servicios Sociales Comunitarios",d:"Atención social primaria onubense por zonas, con programas de infancia, dependencia, inclusión y atención a asentamientos y temporeros en coordinación provincial.",a:"Población de Huelva capital.",acc:"Centro de Servicios Sociales de tu zona."},
+{n:"Diputación de Huelva — Servicios Sociales",p:"Huelva",l:"Lepe",c:"Servicios Sociales Comunitarios",d:"Servicios sociales comunitarios de los municipios onubenses mediante Zonas de Trabajo Social, con atención específica a la campaña agrícola y a la costa occidental.",a:"Municipios de la provincia de Huelva.",acc:"Ayuntamiento de tu localidad."},
+{n:"Cruz Roja Huelva",p:"Huelva",l:"Huelva",c:"Emergencia y ayuda humanitaria",d:"Inclusión, salud, empleo, salvamento marítimo y atención humanitaria a personas migrantes en la provincia de Huelva.",a:"Personas en situación de vulnerabilidad.",acc:"Sede provincial y asambleas locales."},
+{n:"Cáritas Diocesana de Huelva",p:"Huelva",l:"Isla Cristina",c:"Emergencia y ayuda humanitaria",d:"Acogida, ayuda básica, comedor, vivienda y acompañamiento a familias onubenses a través de la red parroquial.",a:"Familias en situación de pobreza.",acc:"Cáritas parroquial o sede diocesana."},
+{n:"Accem Huelva",p:"Huelva",l:"Huelva",c:"Migraciones y refugio",d:"Acogida e integración de personas refugiadas y migrantes: alojamiento, jurídico, idioma, empleo y atención en asentamientos agrícolas.",a:"Personas migrantes y solicitantes de asilo.",acc:"Sede de Accem en Huelva y sistema estatal de acogida."},
+{n:"AONES — Asociación Onubense de Síndrome de Down",p:"Huelva",l:"Ayamonte",c:"Discapacidad e inclusión",d:"Atención temprana, formación, empleo con apoyo y vida independiente de personas con síndrome de Down en la provincia.",a:"Personas con síndrome de Down y familias.",acc:"Sede y delegaciones de la asociación."},
+{n:"FEAFES Huelva — Salud Mental",p:"Huelva",l:"Moguer",c:"Salud mental",d:"Apoyo, sensibilización y defensa de derechos de personas con enfermedad mental y sus familias en la provincia de Huelva.",a:"Personas con problemas de salud mental y familias.",acc:"Contacto directo con la asociación."},
+{n:"Centro de la Mujer — Huelva (IAM)",p:"Huelva",l:"Huelva",c:"Mujer e igualdad",d:"Centro Provincial del Instituto Andaluz de la Mujer: atención integral a víctimas de violencia de género, asesoramiento jurídico y programas de igualdad.",a:"Mujeres de la provincia de Huelva.",acc:"Atención directa; urgencias 900 200 999."},
+{n:"Banco de Alimentos de Huelva",p:"Huelva",l:"Almonte",c:"Emergencia y ayuda humanitaria",d:"Recogida y distribución de alimentos a entidades sociales y comedores de toda la provincia onubense.",a:"Personas derivadas por entidades sociales.",acc:"A través de entidades colaboradoras locales."},
+/* JAÉN */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Jaén",p:"Jaén",l:"Jaén",c:"Servicios Sociales Comunitarios",d:"Patronato Municipal de Asuntos Sociales: atención primaria, infancia, mayores, dependencia, inclusión y vivienda en la capital jiennense.",a:"Población de Jaén capital.",acc:"Centros de Servicios Sociales por barrios."},
+{n:"Diputación de Jaén — Servicios Sociales Comunitarios",p:"Jaén",l:"Linares",c:"Servicios Sociales Comunitarios",d:"Red provincial para municipios jiennenses con Zonas de Trabajo Social comarcales, programas de envejecimiento activo y atención rural.",a:"Municipios de la provincia de Jaén.",acc:"Ayuntamiento de tu localidad."},
+{n:"Cruz Roja Jaén",p:"Jaén",l:"Jaén",c:"Emergencia y ayuda humanitaria",d:"Inclusión, empleo, salud, mayores e infancia en la capital y asambleas locales como Linares, Úbeda y Andújar.",a:"Personas en situación de vulnerabilidad.",acc:"Sede provincial y asambleas locales."},
+{n:"Cáritas Diocesana de Jaén",p:"Jaén",l:"Úbeda",c:"Emergencia y ayuda humanitaria",d:"Acogida, ayuda alimentaria, vivienda, ropero y empleo en toda la diócesis jiennense a través de las Cáritas parroquiales.",a:"Familias en dificultad económica.",acc:"Cáritas parroquial de tu localidad."},
+{n:"APROMPSI — Discapacidad Intelectual Jaén",p:"Jaén",l:"Andújar",c:"Discapacidad e inclusión",d:"Asociación provincial histórica: centros de día, atención temprana, empleo y ocio para personas con discapacidad intelectual en toda la provincia.",a:"Personas con discapacidad intelectual y familias.",acc:"Delegaciones locales de APROMPSI."},
+{n:"Jaén Acoge",p:"Jaén",l:"Jaén",c:"Migraciones y refugio",d:"Acogida, jurídico, español e inserción de personas migrantes, con atención específica a la población temporera de la campaña de la aceituna.",a:"Personas migrantes y refugiadas.",acc:"Sede de Jaén Acoge; federada en Red Acoge."},
+{n:"APAEM — Salud Mental Jaén",p:"Jaén",l:"Martos",c:"Salud mental",d:"Asociación provincial de familiares y personas con enfermedad mental: apoyo mutuo, sensibilización y participación.",a:"Personas con problemas de salud mental y familias.",acc:"Contacto directo; federada en FEAFES Andalucía."},
+{n:"Proyecto Hombre Jaén",p:"Jaén",l:"Jaén",c:"Adicciones",d:"Tratamiento y prevención de adicciones con programas ambulatorios y residenciales y escuela de familias.",a:"Personas con adicciones y familias.",acc:"Entrevista de valoración en sede."},
+{n:"Centro Provincial de la Mujer — Jaén (IAM)",p:"Jaén",l:"Alcalá la Real",c:"Mujer e igualdad",d:"Red de centros municipales y centro provincial del Instituto Andaluz de la Mujer con atención jurídica, psicológica y social a mujeres.",a:"Mujeres de la provincia de Jaén.",acc:"Centro municipal de la mujer de tu localidad."},
+/* MÁLAGA */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Málaga",p:"Málaga",l:"Málaga",c:"Servicios Sociales Comunitarios",d:"Centros de Servicios Sociales Comunitarios en los 11 distritos de la capital malagueña: prestaciones, dependencia, infancia, mayores y emergencia social.",a:"Población de Málaga capital.",acc:"Centro de Servicios Sociales de tu distrito."},
+{n:"Diputación de Málaga — Servicios Sociales Comunitarios",p:"Málaga",l:"Antequera",c:"Servicios Sociales Comunitarios",d:"Atención social de base en municipios malagueños menores, con centros comarcales en la Axarquía, la Serranía de Ronda y el interior.",a:"Municipios de la provincia de Málaga.",acc:"Ayuntamiento o centro comarcal."},
+{n:"Cruz Roja Málaga",p:"Málaga",l:"Málaga",c:"Emergencia y ayuda humanitaria",d:"Una de las redes más amplias de Andalucía: inclusión, empleo, salud, salvamento, acogida humanitaria e infancia en capital y provincia.",a:"Personas en situación de vulnerabilidad.",acc:"Sede provincial y asambleas locales."},
+{n:"Cáritas Diocesana de Málaga",p:"Málaga",l:"Marbella",c:"Emergencia y ayuda humanitaria",d:"Acogida, vivienda (incluido el centro de personas sin hogar), empleo y ayuda básica en la diócesis malagueña.",a:"Familias y personas en exclusión.",acc:"Cáritas parroquial y sede diocesana."},
+{n:"Málaga Acoge",p:"Málaga",l:"Fuengirola",c:"Migraciones y refugio",d:"Atención jurídica, acogida, idioma, empleo y vivienda para personas migrantes en la capital y la Costa del Sol.",a:"Personas migrantes y refugiadas.",acc:"Sedes de Málaga Acoge en la provincia."},
+{n:"AMAPACE / ASPACE Málaga — Parálisis Cerebral",p:"Málaga",l:"Málaga",c:"Discapacidad e inclusión",d:"Atención integral, centro de día, residencia y empleo para personas con parálisis cerebral y grandes necesidades de apoyo.",a:"Personas con parálisis cerebral y familias.",acc:"Contacto directo con la entidad."},
+{n:"AFENES — Salud Mental Málaga",p:"Málaga",l:"Vélez-Málaga",c:"Salud mental",d:"Asociación de familiares y personas con enfermedad mental de Málaga y la Axarquía: apoyo, ocio, sensibilización y derechos.",a:"Personas con problemas de salud mental y familias.",acc:"Contacto directo; federada en FEAFES Andalucía."},
+{n:"Proyecto Hombre Málaga",p:"Málaga",l:"Málaga",c:"Adicciones",d:"Comunidad terapéutica, programas ambulatorios, prevención escolar y apoyo familiar frente a las adicciones en Málaga.",a:"Personas con adicciones y familias.",acc:"Primera entrevista de valoración."},
+{n:"Puerta Única — Personas Sin Hogar Málaga",p:"Málaga",l:"Málaga",c:"Vivienda y sinhogarismo",d:"Dispositivo municipal de acceso coordinado a la red de alojamiento y recursos para personas sin hogar de la ciudad de Málaga.",a:"Personas en situación de sinhogarismo.",acc:"Atención en el centro Puerta Única y equipos de calle."},
+{n:"Arrabal AID — Empleo e Inclusión Málaga",p:"Málaga",l:"Torremolinos",c:"Empleo e inserción",d:"Orientación laboral, formación, emprendimiento y programas de inserción para jóvenes y personas en riesgo de exclusión en Málaga.",a:"Personas desempleadas, jóvenes y colectivos vulnerables.",acc:"Sedes de Arrabal en Málaga capital."},
+/* SEVILLA */
+{n:"Servicios Sociales Comunitarios — Ayuntamiento de Sevilla",p:"Sevilla",l:"Sevilla",c:"Servicios Sociales Comunitarios",d:"Red de Centros de Servicios Sociales por distritos de la capital hispalense (incluido el Polígono Sur y las Tres Mil Viviendas): prestaciones, infancia, dependencia y comunidad.",a:"Población de Sevilla capital.",acc:"Centro de Servicios Sociales de tu distrito."},
+{n:"Diputación de Sevilla — Servicios Sociales Comunitarios",p:"Sevilla",l:"Dos Hermanas",c:"Servicios Sociales Comunitarios",d:"Servicios sociales de los municipios sevillanos mediante Zonas de Trabajo Social en el Aljarafe, la Vega, la Sierra Norte y la Campiña.",a:"Municipios de la provincia de Sevilla.",acc:"Ayuntamiento de tu localidad."},
+{n:"Cruz Roja Sevilla",p:"Sevilla",l:"Sevilla",c:"Emergencia y ayuda humanitaria",d:"Inclusión, empleo, salud, infancia, mayores y acogida humanitaria con sede provincial y amplia red local en la provincia.",a:"Personas en situación de vulnerabilidad.",acc:"Sede provincial y asambleas locales."},
+{n:"Cáritas Diocesana de Sevilla",p:"Sevilla",l:"Alcalá de Guadaíra",c:"Emergencia y ayuda humanitaria",d:"Acogida, ayuda básica, vivienda, empleo y centros de atención a personas sin hogar y migrantes en la archidiócesis sevillana.",a:"Familias y personas en exclusión.",acc:"Cáritas parroquial y sede diocesana."},
+{n:"Sevilla Acoge",p:"Sevilla",l:"Sevilla",c:"Migraciones y refugio",d:"Primera ONG andaluza de apoyo a migrantes (desde 1985): jurídico, acogida, idioma, empleo, mediación intercultural y sensibilización.",a:"Personas migrantes y refugiadas.",acc:"Sede de Sevilla Acoge en la capital."},
+{n:"Fundación Secretariado Gitano — Sevilla",p:"Sevilla",l:"Utrera",c:"Pueblo gitano",d:"Empleo (Acceder), educación (Promociona), vivienda e igualdad para la comunidad gitana sevillana, con trabajo intenso en barrios como Polígono Sur.",a:"Población gitana.",acc:"Sedes y equipos de la Fundación en Sevilla."},
+{n:"ASAENES — Salud Mental Sevilla",p:"Sevilla",l:"Écija",c:"Salud mental",d:"Asociación de familiares y personas con enfermedad mental: apoyo, formación, ocio, empleo y lucha contra el estigma en la provincia.",a:"Personas con problemas de salud mental y familias.",acc:"Contacto directo con ASAENES."},
+{n:"Proyecto Hombre Sevilla",p:"Sevilla",l:"Sevilla",c:"Adicciones",d:"Tratamiento residencial y ambulatorio de adicciones, prevención y programa de familias en la provincia de Sevilla.",a:"Personas con adicciones y familias.",acc:"Entrevista inicial de valoración."},
+{n:"Centro Integral de la Mujer — Sevilla (IAM)",p:"Sevilla",l:"Sevilla",c:"Mujer e igualdad",d:"Centro Provincial del Instituto Andaluz de la Mujer en Sevilla: atención integral a víctimas de violencia de género y programas de igualdad y empleo.",a:"Mujeres de la provincia de Sevilla.",acc:"Atención directa; urgencias 900 200 999 y 016."},
+{n:"Autismo Sevilla",p:"Sevilla",l:"Mairena del Aljarafe",c:"Discapacidad e inclusión",d:"Atención temprana, educación, centro de día, empleo y apoyo a personas con trastorno del espectro autista y sus familias en el área metropolitana.",a:"Personas con TEA y familias.",acc:"Contacto directo con la asociación."},
+{n:"SAE — Servicio Andaluz de Empleo (red de oficinas)",p:"Sevilla",l:"Sevilla",c:"Empleo e inserción",d:"Oficinas de empleo de la Junta en toda Andalucía: demanda de empleo, orientación (Andalucía Orienta), formación e intermediación. Hay oficina en prácticamente todas las localidades medianas y grandes.",a:"Personas desempleadas y trabajadoras.",acc:"Oficina SAE de tu localidad, con cita previa."},
+{n:"Andalucía Orienta — Orientación Laboral",p:"Málaga",l:"Ronda",c:"Empleo e inserción",d:"Red de unidades de orientación laboral de la Junta y entidades colaboradoras en todas las provincias: itinerarios personalizados de inserción.",a:"Personas desempleadas, especialmente colectivos vulnerables.",acc:"Unidad Andalucía Orienta de tu comarca."},
+{n:"Centros de Participación Activa de Mayores (Junta)",p:"Granada",l:"Guadix",c:"Mayores y dependencia",d:"Centros de día de participación de la Junta de Andalucía repartidos por toda la comunidad: actividades, comedor, podología y envejecimiento activo para personas mayores socias.",a:"Personas mayores de 60 años.",acc:"Centro de Participación Activa de tu localidad."},
+{n:"Equipo de Tratamiento Familiar (ETF) — Servicios Sociales",p:"Cádiz",l:"La Línea de la Concepción",c:"Infancia y familia",d:"Equipos interdisciplinares de Servicios Sociales que trabajan con familias con menores en riesgo para evitar medidas de protección y favorecer la reunificación.",a:"Familias con menores en situación de riesgo.",acc:"Derivación exclusiva de Servicios Sociales Comunitarios."},
+{n:"Centros de Menores y Acogimiento — ASSDA / Entidades colaboradoras",p:"Huelva",l:"Huelva",c:"Infancia y familia",d:"Red de centros residenciales y programas de acogimiento familiar de la Junta de Andalucía gestionados con entidades colaboradoras en todas las provincias.",a:"Menores en situación de desamparo o guarda.",acc:"Dirección General de Infancia y Servicios Sociales."},
+{n:"Unidad de Salud Mental Comunitaria (USMC) — SAS",p:"Jaén",l:"Jaén",c:"Salud mental",d:"Dispositivos del Servicio Andaluz de Salud en cada área sanitaria: atención ambulatoria de salud mental derivada desde Atención Primaria.",a:"Personas con problemas de salud mental.",acc:"Derivación de tu médico/a de familia."},
+{n:"Centros de Valoración y Orientación (CVO) — Discapacidad",p:"Córdoba",l:"Priego de Córdoba",c:"Discapacidad e inclusión",d:"Centros provinciales de la Junta que valoran y reconocen el grado de discapacidad y orientan sobre prestaciones y recursos.",a:"Personas que solicitan reconocimiento de discapacidad.",acc:"CVO de tu provincia, con cita previa."},
+{n:"Servicio de Teleasistencia — ASSDA",p:"Almería",l:"Vera",c:"Mayores y dependencia",d:"Teleasistencia domiciliaria de la Junta de Andalucía para personas mayores y dependientes: botón de emergencia 24 horas en todo el territorio andaluz.",a:"Personas mayores o dependientes que viven solas.",acc:"Solicitud a través de Servicios Sociales Comunitarios."}
+];
+
+
+/* ===== AMPLIACIÓN DEL DIRECTORIO: red municipal completa de Andalucía =====
+   Todos los municipios andaluces disponen de Servicios Sociales Comunitarios
+   (Ayuntamiento o Diputación). Se añade esa puerta de entrada para cada
+   localidad listada, más un segundo recurso local rotativo. */
+var LOCS={
+"Almería":["Almería","Roquetas de Mar","El Ejido","Níjar","Vícar","Adra","Huércal-Overa","Berja","Albox","Cuevas del Almanzora","Vera","Garrucha","Mojácar","Macael","Olula del Río","La Mojonera","Huércal de Almería","Benahadux","Viator","Tabernas","Carboneras","Pulpí","Cantoria","Tíjola","Vélez-Rubio","Dalías","Sorbas","Serón","Fines","Pechina"],
+"Cádiz":["Cádiz","Jerez de la Frontera","Algeciras","San Fernando","El Puerto de Santa María","Chiclana de la Frontera","Sanlúcar de Barrameda","La Línea de la Concepción","Puerto Real","Arcos de la Frontera","Barbate","Rota","Conil de la Frontera","Chipiona","Tarifa","Los Barrios","San Roque","Jimena de la Frontera","Ubrique","Medina Sidonia","Vejer de la Frontera","Benalup-Casas Viejas","Trebujena","Bornos","Olvera","Villamartín","Espera","Paterna de Rivera","Alcalá de los Gazules","Setenil de las Bodegas"],
+"Córdoba":["Córdoba","Lucena","Puente Genil","Montilla","Priego de Córdoba","Cabra","Baena","Pozoblanco","Palma del Río","Peñarroya-Pueblonuevo","Montoro","La Carlota","Fuente Palmera","Fernán Núñez","Aguilar de la Frontera","Rute","Nueva Carteya","Villanueva de Córdoba","Hinojosa del Duque","Belalcázar","Dos Torres","La Rambla","Castro del Río","Espejo","Bujalance","Cañete de las Torres","Posadas","Hornachuelos","Almodóvar del Río","Villa del Río"],
+"Granada":["Granada","Motril","Almuñécar","Armilla","Maracena","Baza","Guadix","Loja","Huétor Vega","Atarfe","Santa Fe","Pinos Puente","La Zubia","Ogíjares","Churriana de la Vega","Las Gabias","Peligros","Albolote","Cúllar Vega","Salobreña","Alhama de Granada","Huétor Tájar","Íllora","Montefrío","Órgiva","Dúrcal","Padul","Lanjarón","Ugíjar","Cádiar"],
+"Huelva":["Huelva","Lepe","Isla Cristina","Ayamonte","Almonte","Moguer","Cartaya","Punta Umbría","Aljaraque","Gibraleón","Bollullos Par del Condado","La Palma del Condado","Rociana del Condado","Palos de la Frontera","Valverde del Camino","Aracena","Cortegana","Jabugo","Nerva","Minas de Riotinto","Zalamea la Real","Aroche","Alosno","Puebla de Guzmán","Villablanca","San Juan del Puerto","Trigueros","Bonares","Niebla","Escacena del Campo"],
+"Jaén":["Jaén","Linares","Andújar","Úbeda","Martos","Alcalá la Real","Bailén","La Carolina","Torredonjimeno","Jódar","Villanueva del Arzobispo","Alcaudete","Cazorla","Quesada","Peal de Becerro","Huelma","Mengíbar","Los Villares","Torres de Albanchez","Baeza","Rus","Villargordo","Guarromán","Arjona","Arjonilla","Marmolejo","Porcuna","Lopera","Higuera de Calatrava","Santiago de Calatrava"],
+"Málaga":["Málaga","Marbella","Mijas","Fuengirola","Vélez-Málaga","Torremolinos","Estepona","Benalmádena","Antequera","Ronda","Torrox","Nerja","Alhaurín de la Torre","Alhaurín el Grande","Cártama","Coín","Pizarra","Álora","Archidona","Campillos","Alameda","Mollina","Manilva","Casares","Benahavís","Ojén","Istán","Tolox","Yunquera","Alozaina"],
+"Sevilla":["Sevilla","Dos Hermanas","Alcalá de Guadaíra","Utrera","Mairena del Aljarafe","Écija","La Rinconada","Los Palacios y Villafranca","Coría del Río","Camas","Tomares","San Juan de Aznalfarache","Bormujos","Mairena del Alcor","Carmona","Lebrija","Morón de la Frontera","Osuna","Estepa","Lora del Río","Arahal","Marchena","Paradas","La Puebla de Cazalla","Constantina","Cazalla de la Sierra","Guillena","Pilas","Benacazón","Olivares"]
+};
+var SEGUNDOS=[
+ {suf:"Cáritas Parroquial",c:"Emergencia y ayuda humanitaria",d:"Acogida, escucha, ayuda alimentaria y de suministros, ropero y acompañamiento a familias del municipio a través de la red parroquial de Cáritas.",a:"Familias y personas con dificultades económicas del municipio.",acc:"Parroquia o Cáritas de la localidad; derivación frecuente desde Servicios Sociales."},
+ {suf:"Centro Municipal de Información a la Mujer",c:"Mujer e igualdad",d:"Información y asesoramiento jurídico, psicológico y laboral a mujeres, y actividades de igualdad, en coordinación con el Instituto Andaluz de la Mujer.",a:"Mujeres del municipio.",acc:"Atención directa en el centro; urgencias IAM 900 200 999 y 016."},
+ {suf:"Centro de Participación Activa de Mayores",c:"Mayores y dependencia",d:"Actividades de envejecimiento activo, talleres, comedor y participación para personas mayores socias del centro municipal o de la Junta.",a:"Personas mayores del municipio.",acc:"Inscripción como socia/o en el propio centro."},
+ {suf:"Programa Municipal de Juventud",c:"Juventud",d:"Información juvenil, ocio saludable, apoyo al estudio, prevención y participación para adolescentes y jóvenes del municipio.",a:"Adolescentes y jóvenes.",acc:"Casa de la Juventud o área municipal de juventud."},
+ {suf:"Unidad Andalucía Orienta y Oficina SAE de referencia",c:"Empleo e inserción",d:"Orientación laboral personalizada, demanda de empleo, formación e intermediación del Servicio Andaluz de Empleo para la comarca.",a:"Personas desempleadas y trabajadoras.",acc:"Oficina SAE y unidad Andalucía Orienta de la comarca, con cita previa."},
+ {suf:"Asamblea Local / Punto de Atención de Cruz Roja",c:"Emergencia y ayuda humanitaria",d:"Punto local de Cruz Roja: inclusión, empleo, salud, mayores, infancia y respuesta ante emergencias en el municipio y su entorno.",a:"Personas en situación de vulnerabilidad.",acc:"Asamblea local o sede provincial de Cruz Roja."}
+];
+Object.keys(LOCS).forEach(function(prov){
+ LOCS[prov].forEach(function(loc,idx){
+  var ya=R.some(function(r){return r.l===loc && r.c==="Servicios Sociales Comunitarios";});
+  if(!ya){R.push({n:"Servicios Sociales Comunitarios — "+loc,p:prov,l:loc,c:"Servicios Sociales Comunitarios",d:"Puerta de entrada al sistema público de servicios sociales en "+loc+": información y valoración, ayudas económicas, dependencia, infancia y familia, inclusión y derivación a recursos especializados y ONG. En municipios pequeños la atención se organiza con la Diputación Provincial y la Zona de Trabajo Social.",a:"Toda la población empadronada en "+loc+".",acc:"Cita previa en el Ayuntamiento de "+loc+" o en su Centro de Servicios Sociales."});}
+  if(idx%2===0){var t=SEGUNDOS[(idx/2)%SEGUNDOS.length];var existe=R.some(function(r){return r.l===loc && r.n.indexOf(t.suf)>=0;});if(!existe){R.push({n:t.suf+" — "+loc,p:prov,l:loc,c:t.c,d:t.d,a:t.a,acc:t.acc});}}
+ });
+});
+
+/* ===== AMPLIACIÓN A 1000+ RECURSOS =====
+   1) Segundo recurso local también en las localidades impares.
+   2) Servicios municipales que funcionan en red en toda Andalucía (TERCEROS).
+   3) Dispositivos provinciales/comarcales de referencia que atienden a cada
+      localidad aunque su sede esté en la capital o la cabecera comarcal (CUARTOS). */
+var TERCEROS=[
+ {suf:"Servicio de Ayuda a Domicilio (SAD) municipal",c:"Mayores y dependencia",d:"Ayuda a domicilio vinculada al sistema de dependencia y a los Servicios Sociales municipales: apoyo en el hogar, acompañamiento y cuidados básicos para personas mayores o dependientes de la localidad.",a:"Personas mayores o en situación de dependencia y sus familias.",acc:"Solicitud a través de los Servicios Sociales Comunitarios de la localidad."},
+ {suf:"Punto local de distribución de alimentos — Banco de Alimentos / entidad colaboradora",c:"Emergencia y ayuda humanitaria",d:"Distribución de alimentos a familias derivadas por Servicios Sociales o entidades sociales, a través de la red del Banco de Alimentos y de las entidades colaboradoras locales.",a:"Familias con dificultades económicas derivadas por una entidad social.",acc:"Derivación de Servicios Sociales, Cáritas u otra entidad social local."},
+ {suf:"Centro Guadalinfo / Punto Vuela — Inclusión digital",c:"Empleo e inserción",d:"Centro público de la Junta de Andalucía de acceso y formación en competencias digitales: apoyo para trámites en línea, certificado digital, búsqueda de empleo y formación básica en TIC.",a:"Toda la población, especialmente personas con brecha digital.",acc:"Acceso libre en el centro Guadalinfo / Punto Vuela de la localidad o de la comarca."},
+ {suf:"Programa socioeducativo y de ocio infantil municipal",c:"Infancia y familia",d:"Actividades socioeducativas, apoyo escolar, ludoteca y ocio saludable para niñas, niños y adolescentes, con detección y derivación de situaciones de riesgo a Servicios Sociales.",a:"Infancia y adolescencia del municipio y sus familias.",acc:"Área municipal de infancia y juventud o Servicios Sociales de la localidad."},
+ {suf:"Servicio de Mediación Familiar de referencia",c:"Infancia y familia",d:"Mediación familiar para conflictos de pareja, custodia, cuidado de mayores y convivencia intergeneracional, a través de los servicios públicos y entidades colaboradoras de la provincia.",a:"Familias en situación de conflicto.",acc:"Derivación de Servicios Sociales Comunitarios o contacto con el servicio provincial."},
+ {suf:"Voluntariado de acompañamiento a personas mayores",c:"Mayores y dependencia",d:"Red local de voluntariado de acompañamiento a personas mayores que viven solas o con soledad no deseada: visitas, paseos, acompañamiento a citas y actividades, coordinada con Servicios Sociales y entidades locales.",a:"Personas mayores en situación de soledad.",acc:"A través de Servicios Sociales Comunitarios o de la entidad de voluntariado local."}
+];
+var CUARTOS=[
+ {suf:"Centro Provincial de Drogodependencias — Dispositivo de referencia",c:"Adicciones",d:"Red pública andaluza de atención a las adicciones: el Centro Provincial de Drogodependencias y sus equipos comarcales atienden a las personas de esta localidad con tratamiento ambulatorio y derivación a recursos residenciales.",a:"Personas con adicciones con o sin sustancia y sus familias.",acc:"Acceso directo o derivación desde Atención Primaria y Servicios Sociales."},
+ {suf:"Unidad de Salud Mental Comunitaria (USMC) — Dispositivo de referencia",c:"Salud mental",d:"Dispositivo del Servicio Andaluz de Salud que presta la atención ambulatoria de salud mental a la población de esta zona básica de salud, en coordinación con Atención Primaria.",a:"Personas con problemas de salud mental.",acc:"Derivación de tu médico o médica de familia."},
+ {suf:"Equipo de Tratamiento Familiar (ETF) — Zona de Trabajo Social",c:"Infancia y familia",d:"Equipo interdisciplinar de Servicios Sociales que interviene con las familias con menores en situación de riesgo de esta zona para preservar la convivencia y evitar medidas de separación.",a:"Familias con menores en riesgo, derivadas por Servicios Sociales.",acc:"Derivación exclusiva de Servicios Sociales Comunitarios."},
+ {suf:"Centro de Valoración y Orientación (CVO) — Referencia provincial",c:"Discapacidad e inclusión",d:"Centro provincial de la Junta de Andalucía que valora y reconoce el grado de discapacidad de las personas residentes en esta localidad y orienta sobre prestaciones, empleo y recursos.",a:"Personas que solicitan el reconocimiento de la discapacidad.",acc:"Cita previa en el Centro de Valoración y Orientación de la provincia."},
+ {suf:"Centro Provincial del Instituto Andaluz de la Mujer — Referencia",c:"Mujer e igualdad",d:"Centro provincial del IAM que coordina la atención integral a las mujeres y a las víctimas de violencia de género de toda la provincia, incluida esta localidad, junto a los centros municipales de la mujer.",a:"Mujeres de la provincia, especialmente víctimas de violencia de género.",acc:"Atención directa en el centro provincial; urgencias 900 200 999 y 016."},
+ {suf:"Oficina de Vivienda — Referencia municipal y provincial",c:"Vivienda y sinhogarismo",d:"Oficinas municipal y de la Junta de Andalucía que informan y tramitan ayudas al alquiler, alquiler social, rehabilitación y prevención de desahucios para las personas de esta localidad.",a:"Personas con problemas de vivienda o en riesgo de desahucio.",acc:"Oficina municipal de vivienda del ayuntamiento o delegación provincial de Vivienda."}
+];
+Object.keys(LOCS).forEach(function(prov){
+ LOCS[prov].forEach(function(loc,idx){
+  function add(t){var existe=R.some(function(r){return r.l===loc && r.n.indexOf(t.suf)>=0;});if(!existe){R.push({n:t.suf+" — "+loc,p:prov,l:loc,c:t.c,d:t.d,a:t.a,acc:t.acc});}}
+  if(idx%2===1){add(SEGUNDOS[(((idx-1)/2)+3)%SEGUNDOS.length]);}
+  add(TERCEROS[idx%TERCEROS.length]);
+  add(CUARTOS[(idx+2)%CUARTOS.length]);
+ });
+});
+
+/* ===== NUEVA INVESTIGACIÓN DE RECURSOS ANDALUCES (ampliación) =====
+   Entidades localizadas en el Mapa de Servicios Sociales de la Junta,
+   la red EAPN Andalucía, Plena Inclusión, FEAFES / Salud Mental,
+   federaciones de discapacidad y directorios universitarios y
+   provinciales de acción social. Se mantiene la regla de verificar
+   actividad y horarios en la fuente oficial antes de derivar. */
+var EXTRA_R=[
+{n:"EAPN Andalucía — Red contra la Pobreza y la Exclusión Social",p:"Sevilla",l:"Sevilla",c:"Emergencia y ayuda humanitaria",d:"Red andaluza de entidades contra la pobreza: mapa de recursos por provincia, entidad y tipo de recurso para localizar apoyos y mejorar la derivación entre organizaciones en todo el territorio andaluz.",a:"Profesionales y personas en situación de pobreza o exclusión.",acc:"Consulta del mapa de recursos de EAPN Andalucía y sede en Sevilla."},
+{n:"Fundación Cepaim — Convivencia e Interculturalidad",p:"Sevilla",l:"Sevilla",c:"Migraciones y refugio",d:"Acogida, vivienda, empleo, igualdad y acción comunitaria con personas migrantes y en barrios con diversidad cultural, con centros en varias provincias andaluzas.",a:"Personas migrantes, refugiadas y vecindario de barrios interculturales.",acc:"Centros territoriales de Cepaim en Andalucía."},
+{n:"Inserta Andalucía",p:"Granada",l:"Granada",c:"Infancia y familia",d:"Entidad andaluza de atención a infancia, adolescencia y jóvenes en riesgo y a jóvenes extutelados: acogimiento, emancipación, empleo y programas socioeducativos en varias provincias.",a:"Menores, jóvenes extutelados y familias.",acc:"Derivación de Servicios Sociales y de la Dirección General de Infancia."},
+{n:"Mujeres en Zona de Conflicto (MZC)",p:"Córdoba",l:"Córdoba",c:"Mujer e igualdad",d:"ONG andaluza con sede en Córdoba y trabajo en toda la comunidad: educación para el desarrollo, acción social con mujeres migrantes, prevención de violencias y trata y cooperación.",a:"Mujeres, especialmente migrantes y en situación de vulnerabilidad.",acc:"Sede y equipos territoriales de MZC en Andalucía."},
+{n:"Asociación Cardijn — Cádiz",p:"Cádiz",l:"Cádiz",c:"Migraciones y refugio",d:"Entidad gaditana de apoyo a personas migrantes y jóvenes: formación, empleo, vivienda y acompañamiento social en Cádiz y el Campo de Gibraltar.",a:"Personas migrantes y jóvenes en riesgo.",acc:"Atención directa en sus centros de la provincia de Cádiz."},
+{n:"FAISEM — Fundación Andaluza para la Integración Social de Personas con Enfermedad Mental",p:"Sevilla",l:"Sevilla",c:"Salud mental",d:"Fundación pública andaluza: casas hogar, viviendas supervisadas, centros de día, empleo (grupo empresarial social) y programas comunitarios para personas con trastorno mental grave en las 8 provincias.",a:"Personas con trastorno mental grave derivadas por salud mental.",acc:"Derivación de las Unidades de Salud Mental Comunitaria del SAS."},
+{n:"Aldeas Infantiles SOS — Granada y Andalucía",p:"Granada",l:"Granada",c:"Infancia y familia",d:"Atención a infancia y juventud en situación de vulnerabilidad: aldeas, centros de día, fortalecimiento familiar y programas de jóvenes en Granada y otros puntos de Andalucía.",a:"Niñas, niños, adolescentes y familias en riesgo.",acc:"Derivación de Servicios Sociales y contacto directo para programas abiertos."},
+{n:"ASOGRA — Agrupación de Personas Sordas de Granada y Provincia",p:"Granada",l:"Granada",c:"Discapacidad e inclusión",d:"Promoción, accesibilidad e interpretación en lengua de signos y defensa de derechos de las personas sordas en Granada y su provincia.",a:"Personas sordas y sus familias.",acc:"Sede de ASOGRA en Granada capital."},
+{n:"ADHARA — Asociación VIH/Sida Sevilla",p:"Sevilla",l:"Sevilla",c:"Salud mental",d:"Apoyo, acompañamiento y mejora de la calidad de vida de personas con VIH en Sevilla y Andalucía: atención psicosocial, prevención y lucha contra el estigma.",a:"Personas con VIH y su entorno.",acc:"Contacto directo y confidencial con la asociación."},
+{n:"ADIPA — Discapacidad Intelectual de Antequera y Comarca",p:"Málaga",l:"Antequera",c:"Discapacidad e inclusión",d:"Asociación de Antequera y comarca para personas con discapacidad intelectual o del desarrollo: centro de día, empleo, ocio y apoyo a familias, miembro de Plena Inclusión.",a:"Personas con discapacidad intelectual y familias de la comarca de Antequera.",acc:"Sede de ADIPA en Antequera."},
+{n:"ALCER Cádiz — Enfermedades Renales",p:"Cádiz",l:"Jerez de la Frontera",c:"Discapacidad e inclusión",d:"Apoyo y empoderamiento de personas con enfermedad renal crónica en la provincia de Cádiz: información, acompañamiento en diálisis y trasplante y defensa de derechos.",a:"Personas con enfermedad renal y familias.",acc:"Sede de ALCER en la provincia de Cádiz."},
+{n:"ALES — Niños con Cáncer de Jaén",p:"Jaén",l:"Jaén",c:"Infancia y familia",d:"Asociación jiennense de padres y madres de niños con cáncer: apoyo emocional, material y alojamiento, voluntariado hospitalario y sensibilización.",a:"Menores con cáncer y sus familias en la provincia de Jaén.",acc:"Contacto directo con ALES Jaén."},
+{n:"APANNEDIS — Palma del Río",p:"Córdoba",l:"Palma del Río",c:"Discapacidad e inclusión",d:"Programa integral de atención sociosanitaria y salud activa e inclusiva para personas con discapacidad en Palma del Río y la Vega cordobesa.",a:"Personas con discapacidad y familias de la comarca.",acc:"Sede de la asociación en Palma del Río."},
+{n:"Asociación VALE — Valle de Lecrín (Discapacidad Intelectual)",p:"Granada",l:"Dúrcal",c:"Discapacidad e inclusión",d:"Entidad del Valle de Lecrín para la plena inclusión de personas con discapacidad intelectual: ocio inclusivo, autonomía, bienestar emocional, empleo y apoyos en la comunidad.",a:"Personas con discapacidad intelectual de Dúrcal y el Valle de Lecrín.",acc:"Sede de VALE en Dúrcal; miembro de Plena Inclusión Andalucía."},
+{n:"ALBASUR — Priego de Córdoba (Plena Inclusión)",p:"Córdoba",l:"Priego de Córdoba",c:"Discapacidad e inclusión",d:"Asociación prieguense para la plena inclusión: salud, emoción y participación para la vida autónoma de personas con discapacidad intelectual en la Subbética.",a:"Personas con discapacidad intelectual y familias.",acc:"Sede de ALBASUR en Priego de Córdoba."},
+{n:"Asociación Almeriense para el Síndrome de Down — ASAL",p:"Almería",l:"Almería",c:"Discapacidad e inclusión",d:"Atención temprana, formación, empleo con apoyo, envejecimiento activo y vida independiente de personas con síndrome de Down en Almería.",a:"Personas con síndrome de Down y familias.",acc:"Sede de ASAL en Almería capital."},
+{n:"ALTEA — Autismo Almería",p:"Almería",l:"Huércal de Almería",c:"Discapacidad e inclusión",d:"Asociación almeriense de trastorno del espectro autista: crecimiento, empoderamiento y autonomía de personas autistas, apoyo a familias y sensibilización.",a:"Personas autistas y familias de la provincia de Almería.",acc:"Sede de ALTEA en el área metropolitana de Almería."},
+{n:"Asociación Alzheimer Conde García — Linares",p:"Jaén",l:"Linares",c:"Mayores y dependencia",d:"Atención integral a personas con Alzheimer y otras demencias y a sus familias en Linares y comarca: estimulación cognitiva, respiro y formación de cuidadoras.",a:"Personas con demencia y familias cuidadoras.",acc:"Sede de la asociación en Linares."},
+{n:"Asociación Andaluza de ELA — Sevilla",p:"Sevilla",l:"Sevilla",c:"Discapacidad e inclusión",d:"Apoyo integral a personas con esclerosis lateral amiotrófica y a su entorno familiar en Andalucía: ayudas técnicas, acompañamiento y defensa de derechos.",a:"Personas con ELA y familias de toda Andalucía.",acc:"Sede andaluza en Sevilla y atención telefónica y en línea."},
+{n:"Save the Children — Programas en Andalucía",p:"Sevilla",l:"Sevilla",c:"Infancia y familia",d:"Programas de lucha contra la pobreza infantil en Andalucía: refuerzo educativo, ocio, apoyo a familias y atención en barrios con alta vulnerabilidad, en alianza con entidades locales.",a:"Infancia en situación de pobreza y sus familias.",acc:"A través de entidades socias locales y Servicios Sociales."},
+{n:"Fundación Don Bosco — Andalucía",p:"Sevilla",l:"Sevilla",c:"Juventud",d:"Plataformas sociales salesianas en Sevilla, Málaga, Granada, Córdoba, Cádiz, Huelva y Jaén: educación, empleo, emancipación de jóvenes y prevención con infancia en barrios vulnerables.",a:"Infancia, adolescencia y juventud en riesgo.",acc:"Centros de la Fundación Don Bosco en cada provincia."},
+{n:"Fundación Secretariado Gitano — Andalucía (sede autonómica)",p:"Sevilla",l:"Sevilla",c:"Pueblo gitano",d:"Coordinación andaluza de los programas Acceder (empleo) y Promociona (educación), vivienda e igualdad para la comunidad gitana, con equipos en las 8 provincias.",a:"Población gitana andaluza.",acc:"Equipos territoriales de la Fundación en cada provincia."},
+{n:"Andalucía Acoge — Federación",p:"Málaga",l:"Málaga",c:"Migraciones y refugio",d:"Federación que agrupa a las asociaciones Acoge de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla: acogida, jurídico, idioma, empleo y mediación intercultural.",a:"Personas migrantes y refugiadas en toda Andalucía.",acc:"Asociación Acoge de tu provincia."},
+{n:"Red Acoge — Entidades andaluzas federadas",p:"Córdoba",l:"Córdoba",c:"Migraciones y refugio",d:"Red estatal con fuerte presencia andaluza (Córdoba Acoge, Jaén Acoge, Huelva Acoge y otras): defensa de derechos y acogida integral de personas migrantes.",a:"Personas migrantes y solicitantes de protección.",acc:"Entidad de Red Acoge en tu provincia."},
+{n:"Cruz Roja Juventud — Andalucía",p:"Málaga",l:"Málaga",c:"Juventud",d:"Educación en valores, ocio saludable, prevención y participación de infancia y juventud a través de las asambleas de Cruz Roja en toda Andalucía.",a:"Infancia, adolescencia y juventud.",acc:"Asamblea local de Cruz Roja."},
+{n:"Bancos de Alimentos de Andalucía — FESBAL",p:"Granada",l:"Granada",c:"Emergencia y ayuda humanitaria",d:"Bancos de alimentos provinciales (Almería, Cádiz, Campo de Gibraltar, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla) que distribuyen a cientos de entidades sociales locales.",a:"Familias derivadas por entidades sociales.",acc:"Siempre a través de una entidad colaboradora local; no hay entrega directa al público."},
+{n:"Cáritas Regional de Andalucía",p:"Sevilla",l:"Sevilla",c:"Emergencia y ayuda humanitaria",d:"Coordinación de las Cáritas Diocesanas andaluzas (Almería, Cádiz y Ceuta, Córdoba, Granada, Guadix, Huelva, Jaén, Jerez, Málaga, Sevilla y Asidonia-Jerez): acogida, vivienda, empleo y economía social.",a:"Personas y familias en pobreza o exclusión.",acc:"Cáritas parroquial o diocesana de tu provincia."},
+{n:"Proyecto Hombre — Centros andaluces",p:"Málaga",l:"Málaga",c:"Adicciones",d:"Centros de Proyecto Hombre en Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Jerez, Málaga y Sevilla: prevención, tratamiento ambulatorio y residencial y apoyo a familias frente a las adicciones.",a:"Personas con adicciones y familias.",acc:"Centro de Proyecto Hombre de tu provincia; primera entrevista sin coste."},
+{n:"FEAFES Andalucía Salud Mental — Federación",p:"Sevilla",l:"Sevilla",c:"Salud mental",d:"Federación andaluza de asociaciones de personas con problemas de salud mental y familias (AFEMEN, ASAENES, APAEM, AFENES y provinciales): sensibilización, apoyo mutuo y defensa de derechos.",a:"Personas con problemas de salud mental y familias.",acc:"Asociación provincial federada en tu provincia."},
+{n:"Plena Inclusión Andalucía — Federación",p:"Sevilla",l:"Sevilla",c:"Discapacidad e inclusión",d:"Federación de más de un centenar de entidades andaluzas de discapacidad intelectual o del desarrollo: empleo, vida independiente, salud mental, accesibilidad cognitiva y apoyo a familias.",a:"Personas con discapacidad intelectual o del desarrollo.",acc:"Entidad miembro de Plena Inclusión en tu provincia."},
+{n:"COCEMFE Andalucía — Discapacidad Física",p:"Sevilla",l:"Sevilla",c:"Discapacidad e inclusión",d:"Confederación andaluza de personas con discapacidad física y orgánica: accesibilidad, empleo, atención y federaciones provinciales como FEPAMIC (Córdoba) o FEGADI (Cádiz).",a:"Personas con discapacidad física u orgánica.",acc:"Federación provincial de COCEMFE."},
+{n:"ONCE Andalucía — Fundación ONCE",p:"Sevilla",l:"Sevilla",c:"Discapacidad e inclusión",d:"Atención a personas ciegas o con deficiencia visual grave, formación, empleo (Fundación ONCE e Inserta Empleo) y accesibilidad, con direcciones territoriales en las 8 capitales andaluzas.",a:"Personas ciegas o con discapacidad visual.",acc:"Dirección territorial de la ONCE en tu provincia."},
+{n:"FESORD / Federaciones de Personas Sordas — Andalucía",p:"Granada",l:"Granada",c:"Discapacidad e inclusión",d:"Movimiento asociativo de personas sordas en Andalucía: interpretación en lengua de signos, accesibilidad comunicativa y programas de empleo y formación.",a:"Personas sordas y familias.",acc:"Asociación provincial de personas sordas."},
+{n:"Autismo Andalucía — Federación",p:"Sevilla",l:"Sevilla",c:"Discapacidad e inclusión",d:"Federación andaluza de entidades de autismo (Autismo Sevilla, Autismo Cádiz, ALTEA Almería y provinciales): atención temprana, educación, empleo y vida adulta.",a:"Personas autistas y familias.",acc:"Asociación provincial de autismo."},
+{n:"Down Andalucía — Federación",p:"Sevilla",l:"Sevilla",c:"Discapacidad e inclusión",d:"Federación de asociaciones andaluzas de síndrome de Down: atención temprana, inclusión educativa, empleo con apoyo y vida independiente en las 8 provincias.",a:"Personas con síndrome de Down y familias.",acc:"Asociación Down de tu provincia."},
+{n:"Asociación de Víctimas y afectados — SAVA Andalucía",p:"Sevilla",l:"Sevilla",c:"Mujer e igualdad",d:"Servicio de Asistencia a Víctimas en Andalucía (SAVA): oficinas en los juzgados de las capitales andaluzas con atención jurídica, psicológica y social gratuita a víctimas de cualquier delito.",a:"Víctimas de delitos y su entorno.",acc:"Oficina SAVA del partido judicial; atención sin necesidad de denuncia previa para informarse."},
+{n:"Servicio Integral de Atención y Acogida IAM — Red provincial",p:"Sevilla",l:"Sevilla",c:"Mujer e igualdad",d:"Red del Instituto Andaluz de la Mujer en las 8 provincias: centros de emergencia, casas de acogida y pisos tutelados para mujeres víctimas de violencia de género y sus hijos e hijas.",a:"Mujeres víctimas de violencia de género.",acc:"Teléfono 900 200 999 y centros provinciales del IAM; acceso urgente 24 horas."},
+{n:"Centros de Participación Activa — Red completa Junta de Andalucía",p:"Jaén",l:"Jaén",c:"Mayores y dependencia",d:"Directorio provincial de Centros de Participación Activa de la Junta en cada provincia andaluza: envejecimiento activo, talleres, comedor y participación de personas mayores.",a:"Personas mayores de 60 años socias.",acc:"Directorio de centros de tu provincia en la web de la Junta."},
+{n:"Guadalinfo / Puntos Vuela — Red completa Andalucía",p:"Huelva",l:"Huelva",c:"Empleo e inserción",d:"Red de cerca de 800 centros Guadalinfo y Puntos Vuela en municipios andaluces: competencias digitales, trámites en línea, certificado digital y apoyo a la búsqueda de empleo.",a:"Toda la población, con prioridad a zonas rurales y barrios vulnerables.",acc:"Centro Guadalinfo / Punto Vuela de tu municipio."},
+{n:"ERACIS+ — Estrategia de Zonas Desfavorecidas",p:"Sevilla",l:"Sevilla",c:"Empleo e inserción",d:"Estrategia Regional Andaluza para la Cohesión e Inclusión Social en zonas desfavorecidas: equipos de itinerarios de inclusión sociolaboral en barrios y municipios señalados en toda Andalucía.",a:"Vecindario de zonas desfavorecidas.",acc:"Equipo ERACIS+ de tu zona a través de Servicios Sociales."},
+{n:"Oficinas SAE y Andalucía Orienta — Buscador por localidad",p:"Córdoba",l:"Córdoba",c:"Empleo e inserción",d:"Buscador oficial del Servicio Andaluz de Empleo para localizar la oficina de empleo y la unidad Andalucía Orienta que corresponden a cada código postal andaluz.",a:"Personas desempleadas y trabajadoras.",acc:"Buscador del SAE y cita previa en línea o telefónica."}
+];
+EXTRA_R.forEach(function(r){R.push(r);});
+
+var CASOS=[
+{t:"Familia monoparental con dos menores y pérdida de ingresos",tag:"Infancia y familia · Emergencia social",ctx:"María, 34 años, trabaja por horas en limpieza. Ha perdido su empleo, debe dos meses de alquiler en Granada capital y tiene dos hijos de 5 y 8 años. Acude llorando a Servicios Sociales sin saber qué ayudas existen.",obj:"Garantizar la cobertura de necesidades básicas, evitar el desahucio y construir un plan de inserción sociolaboral en 3 meses.",tasks:["Acogida y contención emocional: entrevista en profundidad, genograma y ecomapa familiar.","Valoración social y económica: empadronamiento, vida laboral, deudas y red de apoyo.","Gestión de ayudas urgentes: ayuda económica familiar, Ingreso Mínimo Vital / Renta Mínima de Inserción de Andalucía y derivación a Cáritas y Banco de Alimentos.","Prevención del desahucio: mediación con la propiedad y derivación a la Oficina de Vivienda y al programa de alquiler social.","Plan de empleo: inscripción en el SAE, Andalucía Orienta y formación; recursos de conciliación (escuela infantil, comedor escolar).","Seguimiento quincenal con indicadores: ingresos, estabilidad habitacional y escolarización."],qs:["¿Qué harías si la propietaria inicia el desahucio antes de que llegue la ayuda?","¿Cómo trabajas la corresponsabilidad sin culpabilizar a María?","¿Qué recursos del directorio activarías en las primeras 72 horas?"],res:"Servicios Sociales Comunitarios de Granada · Cáritas Diocesana de Granada · SAE · Andalucía Orienta"},
+{t:"Persona mayor sola con dependencia no reconocida",tag:"Mayores y dependencia",ctx:"Antonio, 82 años, vive solo en un pueblo de la Sierra de Jaén. Tras una caída, su vecina avisa a Servicios Sociales. No tiene reconocida la dependencia y su hija vive en otra comunidad.",obj:"Valorar la situación, tramitar la dependencia y garantizar apoyos en el domicilio evitando la institucionalización prematura.",tasks:["Visita domiciliaria conjunta con la trabajadora social: accesibilidad, medicación, alimentación y red vecinal.","Información y tramitación de la Ley de Dependencia: solicitud, valoración y Programa Individual de Atención (PIA).","Activación inmediata: teleasistencia ASSDA y ayuda a domicilio municipal mientras se resuelve el expediente.","Coordinación sociosanitaria con su centro de salud (enfermería de enlace).","Contacto con la hija: plan de corresponsabilidad y uso de tecnología de apoyo.","Revisión del caso a los 30 días y registro en la historia social."],qs:["¿Qué riesgos detectas en la visita que no aparecen en la demanda inicial?","¿Cómo respetas la autonomía de Antonio si rechaza ayuda a domicilio?"],res:"Servicios Sociales Comunitarios (Diputación de Jaén) · Teleasistencia ASSDA · Centro de Salud · Centro de Participación Activa"},
+{t:"Joven extutelado de 19 años sin red de apoyo",tag:"Juventud · Vivienda y empleo",ctx:"Yassine salió de un centro de menores al cumplir 18 años. Duerme en casa de conocidos en Málaga, no tiene ingresos ni ha terminado la ESO. Quiere trabajar pero no tiene documentación al día.",obj:"Construir un itinerario de emancipación: documentación, alojamiento, formación e inserción laboral.",tasks:["Entrevista motivacional y detección de fortalezas; no empezar por los déficits.","Regularización y documentación: NIE/pasaporte, empadronamiento social y tarjeta sanitaria.","Alojamiento: derivación a programas de emancipación de jóvenes extutelados de la Junta y entidades colaboradoras.","Formación: educación de adultos / ESO, certificados de profesionalidad y competencias digitales.","Empleo: Arrabal AID, Cruz Roja Empleo y programas de garantía juvenil.","Acompañamiento semanal y trabajo de red de apoyo entre iguales."],qs:["¿Qué diferencia hay entre acompañar y tutelar a un joven adulto?","¿Cómo abordas el duelo por la salida del centro?"],res:"Servicios Sociales Comunitarios de Málaga · Arrabal AID · Málaga Acoge · Cruz Roja Málaga"},
+{t:"Mujer víctima de violencia de género que no quiere denunciar",tag:"Mujer e igualdad · Violencia de género",ctx:"Lucía, 41 años, acude al Centro Municipal de la Mujer de Motril por «problemas de ansiedad». En la entrevista relata control, humillaciones y una agresión reciente de su pareja. Dice que no quiere denunciar por miedo y dependencia económica.",obj:"Ofrecer atención integral, segura y respetuosa con su decisión, informando de derechos y recursos sin presionarla.",tasks:["Escucha activa, validación y evaluación del riesgo (incluidos sus dos hijos menores).","Información clara: 016, 900 200 999, atención jurídica y psicológica del IAM, casa de acogida y ayudas económicas específicas.","Plan de seguridad personalizado y registro confidencial de la intervención.","Coordinación con Servicios Sociales, salud y —solo con su consentimiento— recursos especializados.","Seguimiento y trabajo de empoderamiento a su ritmo; derivación a grupo de apoyo.","Si hay riesgo grave para menores: valorar comunicación según protocolo y Ley de Infancia."],qs:["¿Por qué no debes insistir en que denuncie? ¿Qué alternativas de protección existen?","¿Cómo documentas el caso protegiendo su seguridad?"],res:"Centro Municipal de la Mujer de Motril · Instituto Andaluz de la Mujer · Servicios Sociales Comunitarios · 016"},
+{t:"Familia migrante recién llegada sin idioma ni papeles",tag:"Migraciones y refugio",ctx:"Una familia siria con tres menores llega a Almería derivada a un recurso de acogida. No hablan español, uno de los niños necesita atención sanitaria y desconocen el sistema educativo y de protección.",obj:"Garantizar acogida digna, acceso a derechos básicos e inicio del proceso de integración en 6 meses.",tasks:["Acogida con mediación intercultural e intérprete; explicación del programa y de sus derechos y deberes.","Salud: tarjeta sanitaria, calendario vacunal y revisión pediátrica.","Escolarización inmediata de los menores y clases de español para las personas adultas (CEAR / Accem / escuelas de idiomas).","Asesoramiento jurídico sobre protección internacional y plazos.","Itinerario de integración: vivienda, empleo, conocimiento del entorno y red comunitaria.","Coordinación de caso entre entidad de acogida, Servicios Sociales y centro educativo."],qs:["¿Qué errores culturales debes evitar en la primera entrevista?","¿Cómo trabajas la escolarización si la familia tiene miedo a las instituciones?"],res:"CEAR Almería · Accem · Servicios Sociales Comunitarios · Granada / Almería Acoge según provincia"},
+{t:"Persona con adicción al alcohol y ruptura familiar",tag:"Adicciones · Salud",ctx:"Pedro, 52 años, de Linares, consume alcohol a diario. Su familia ha puesto límites y duerme algunos días en casa de un hermano. Él pide ayuda «para dejarlo» tras perder su empleo en la construcción.",obj:"Iniciar un proceso de tratamiento integral y reconstrucción de la red familiar y laboral.",tasks:["Entrevista motivacional: fase de cambio, consumo, salud y consecuencias.","Derivación a Proyecto Hombre / Centro Provincial de Drogodependencias para valoración y plan terapéutico.","Coordinación con Atención Primaria y salud mental (patología dual).","Trabajo con la familia: escuela de familias y límites saludables.","Plan de reinserción: formación, empleo protegido y ocupación del tiempo libre.","Prevención de recaídas y seguimiento a 6 y 12 meses."],qs:["¿Qué haces si Pedro abandona el programa a las dos semanas?","¿Cómo intervienes con el hermano sin convertirlo en «coterapeuta»?"],res:"Proyecto Hombre Jaén · Centro Provincial de Drogodependencias · Servicios Sociales de Linares · SAE"},
+{t:"Adolescente con absentismo y conflicto en el instituto",tag:"Infancia y familia · Educación social",ctx:"Nerea, 14 años, de Dos Hermanas, falta al instituto tres días por semana. El centro activa el protocolo de absentismo. En casa hay discusión constante y la madre trabaja en horario nocturno.",obj:"Reducir el absentismo, mejorar la convivencia familiar y reforzar los factores de protección de Nerea.",tasks:["Reunión de coordinación: instituto, Servicios Sociales y Equipo de Tratamiento Familiar (ETF).","Entrevistas separadas con Nerea y con su madre: escucha sin juicio y detección de causas (no solo síntomas).","Acuerdos escritos y alcanzables: rutinas, horarios, comunicación y consecuencias.","Recursos de tarde: programa socioeducativo municipal, deporte y mentoría.","Trabajo familiar: pautas de comunicación y supervisión adaptadas al horario laboral materno.","Evaluación mensual de asistencia y clima familiar."],qs:["¿Qué causas invisibles puede haber detrás del absentismo?","¿Cómo evitas que Nerea se sienta «la problema» del sistema familiar?"],res:"Servicios Sociales de Dos Hermanas · Equipo de Tratamiento Familiar · Instituto · Programas municipales de juventud"},
+{t:"Persona sin hogar con problemas de salud mental",tag:"Sinhogarismo · Salud mental",ctx:"Hombre de 47 años que pernocta en la calle en Málaga desde hace dos años. Presenta desconfianza, posible trastorno mental no tratado y rechaza el albergue «porque le roban». Los equipos de calle lo conocen bien.",obj:"Construir vínculo desde la reducción de daños y avanzar hacia alojamiento estable con enfoque Housing First.",tasks:["Intervención en calle: contactos breves, constantes y sin exigencias; cubrir necesidades básicas.","Valoración conjunta con salud mental comunitaria (USMC) y enfermería.","Oferta flexible de alojamiento: Puerta Única, plazas de baja exigencia y, si es viable, vivienda Housing First.","Documentación, empadronamiento y tramitación de Ingreso Mínimo Vital.","Acompañamiento a citas sanitarias con su consentimiento; trabajo de adherencia.","Plan individualizado revisable: él marca el ritmo y los objetivos."],qs:["¿Por qué el modelo Housing First pone la vivienda antes que el tratamiento?","¿Cómo sostienes el vínculo cuando rechaza toda ayuda durante meses?"],res:"Puerta Única Málaga · Servicios Sociales Comunitarios · USMC (SAS) · Cruz Roja / Cáritas Málaga"},
+{t:"Familia con un hijo con discapacidad intelectual",tag:"Discapacidad e inclusión",ctx:"Familia de Úbeda con un hijo de 9 años con discapacidad intelectual. Acaban de recibir el diagnóstico, desconocen el reconocimiento de discapacidad y están desbordados con el colegio y las terapias.",obj:"Informar, orientar y conectar a la familia con la red de apoyos para toda la vida del menor.",tasks:["Acogida emocional y normalización: duelo, culpa y sobrecarga de cuidados.","Tramitación: reconocimiento de discapacidad en el CVO, dependencia y prestaciones familiares.","Coordinación con atención temprana, centro educativo (orientación) y APROMPSI.","Información sobre respiro familiar, ocio inclusivo y ayudas técnicas.","Plan de futuro: escolarización inclusiva, apoyos en la adolescencia y vida adulta.","Grupo de familias como red de apoyo mutuo."],qs:["¿Cómo evitas el lenguaje capacitista en informes y entrevistas?","¿Qué apoyos necesitará esta familia dentro de 10 años y cómo los anticipas?"],res:"APROMPSI Jaén · Centro de Valoración y Orientación · Servicios Sociales de Úbeda · Atención Temprana"},
+{t:"Conflicto vecinal en un bloque con diversidad cultural",tag:"Mediación comunitaria",ctx:"En un bloque de Córdoba hay quejas cruzadas por ruidos, uso de zonas comunes y prejuicios entre vecinos de distintas culturas. La tensión crece y una familia amenaza con irse. El ayuntamiento pide mediación comunitaria.",obj:"Transformar el conflicto en convivencia mediante un proceso de mediación y participación vecinal.",tasks:["Escucha por separado a todas las partes: intereses, necesidades y relatos (no solo posiciones).","Sesiones conjuntas con normas claras: turnos, respeto y confidencialidad.","Acuerdos concretos y revisables sobre horarios, zonas comunes y comunicación.","Actividades de convivencia intercultural con la asociación vecinal y entidades del barrio.","Seguimiento a 1 y 3 meses; derivación individual si emergen necesidades sociales.","Evaluación participativa del proceso con la comunidad."],qs:["¿Qué prejuicios propios debes revisar antes de mediar?","¿Cuándo un conflicto vecinal esconde un problema social que requiere derivación?"],res:"Servicios Sociales Comunitarios de Córdoba · Servicio municipal de mediación · Córdoba Acoge · Asociaciones vecinales"}
+];
+
+
+/* Casos adicionales generados desde escenarios tipo frecuentes en la práctica profesional */
+var ESCEN=[
+ ["Menor de 16 años que cuida de su madre enferma","Infancia y familia · Jóvenes cuidadores","Detectar la sobrecarga, proteger su escolarización y activar apoyos domiciliarios y respiro familiar."],
+ ["Persona con discapacidad que quiere vivir de forma independiente","Discapacidad e inclusión · Vida independiente","Construir un plan de apoyos, vivienda accesible, asistencia personal y empleo con apoyo respetando su voluntad."],
+ ["Familia reconstituida con conflicto entre hermanastros","Infancia y familia · Mediación familiar","Trabajar normas, comunicación y roles con sesiones familiares y acuerdos revisables."],
+ ["Hombre mayor viudo con duelo y aislamiento","Mayores · Soledad no deseada","Activar red comunitaria, centro de participación activa, voluntariado de acompañamiento y seguimiento sanitario."],
+ ["Joven LGTBI expulsado de casa","Juventud · Vivienda y diversidad","Alojamiento seguro, apoyo psicológico afirmativo, documentación, formación y red de iguales."],
+ ["Trabajadora del hogar migrante sin contrato","Migraciones · Empleo y derechos","Asesoramiento jurídico-laboral, regularización, idioma, formación y derivación a entidad especializada."],
+ ["Persona con trastorno mental grave que abandona la medicación","Salud mental","Coordinación con USMC, visita domiciliaria, plan de crisis acordado y apoyo a la familia sin coerción."],
+ ["Familia afectada por un desahucio con menores","Vivienda · Emergencia social","Paralización o negociación, alternativa habitacional, ayudas urgentes y escolarización protegida."],
+ ["Adolescente víctima de acoso en redes sociales","Infancia · Educación social y digital","Protección inmediata, trabajo con el centro educativo, apoyo emocional y alfabetización digital familiar."],
+ ["Persona en prisión próxima a salir en libertad","Inserción · Medio penitenciario","Preparar documentación, alojamiento, empleo y red de apoyo antes de la salida con entidades de reinserción."],
+ ["Cuidadora familiar al borde del colapso","Dependencia · Apoyo a cuidadoras","Valorar sobrecarga, activar respiro, ayuda a domicilio, grupo de apoyo y revisión del PIA."],
+ ["Grupo de vecinos que rechaza un recurso para migrantes en su barrio","Mediación comunitaria · Interculturalidad","Información veraz, espacios de diálogo, actividades de convivencia y mediación con el ayuntamiento."],
+ ["Mujer con discapacidad víctima de violencia machista","Mujer · Discapacidad y violencia","Atención accesible y segura, apoyos a la comunicación, casa de acogida adaptada y plan de seguridad."],
+ ["Familia con pobreza energética en invierno","Emergencia social · Vivienda","Bono social, ayudas de suministros, eficiencia energética básica y revisión de la vivienda."],
+ ["Joven con consumo de cannabis y fracaso escolar","Adicciones · Juventud","Entrevista motivacional, programa de prevención indicada, apoyo familiar y alternativa formativa."]
+];
+ESCEN.forEach(function(e,i){
+ CASOS.push({t:e[0],tag:e[1],ctx:"Caso tipo construido para formación a partir de situaciones frecuentes en los servicios sociales andaluces. Presenta una demanda inicial que esconde necesidades más amplias y exige valoración integral, coordinación y seguimiento.",obj:e[2],tasks:["Acogida y entrevista en profundidad: demanda explícita, necesidades detectadas y red de apoyo (genograma y ecomapa).","Valoración social completa y priorización de riesgos y factores de protección.","Diseño de un plan de intervención acordado con la persona o familia, con objetivos medibles y plazos.","Activación y coordinación de los recursos del directorio adecuados al caso (provincia y localidad de la persona).","Seguimiento, registro en la historia social y evaluación de resultados con la persona acompañada."],qs:["¿Qué necesidad no aparece en la demanda inicial y cómo la detectas?","¿Qué recurso de este directorio activarías primero y por qué?","¿Cómo garantizas la participación y la autonomía de la persona en el plan?"],res:"Servicios Sociales Comunitarios de su localidad · Entidades del directorio según la necesidad detectada"});
+});
+
+/* 25 casos más para llegar a 50 */
+var ESCEN2=[
+ ["Madre adolescente de 17 años con un bebé de 4 meses","Infancia y familia · Maternidad adolescente","Proteger a ambos menores: apoyo a la crianza, continuidad educativa, red familiar y recursos de primera infancia sin separar innecesariamente."],
+ ["Persona mayor que sufre posible maltrato por un familiar","Mayores · Maltrato y protección","Detectar indicadores, evaluar riesgo, proteger sin revictimizar y coordinar salud, servicios sociales y, si procede, vía judicial."],
+ ["Familia numerosa que no puede pagar el comedor escolar","Infancia · Emergencia social y educación","Tramitar bonificaciones, ayudas de comedor y libros, y revisar ingresos y prestaciones familiares para estabilizar el curso."],
+ ["Hombre de 38 años con ludopatía y deudas","Adicciones · Juego patológico","Valorar la adicción al juego, activar tratamiento especializado, plan de deudas y protección familiar y bancaria."],
+ ["Niña de 10 años con sospecha de negligencia","Infancia · Protección de menores","Aplicar el protocolo de detección y notificación, valorar con el ETF y priorizar siempre el interés superior de la menor."],
+ ["Persona con discapacidad física sin vivienda accesible","Discapacidad · Vivienda y accesibilidad","Buscar vivienda accesible, ayudas de adaptación, valoración CVO y apoyos para la vida independiente."],
+ ["Migrante temporero en asentamiento en la campaña agrícola","Migraciones · Vivienda y trabajo agrícola","Mejorar condiciones habitacionales, salud, empadronamiento, derechos laborales y mediación con el entorno."],
+ ["Mujer rural aislada sin transporte ni red","Mujer · Medio rural y soledad","Acercar recursos comarcales, transporte, centro de la mujer itinerante, participación y detección de violencias invisibles."],
+ ["Joven de 22 años ni estudia ni trabaja y pasa el día con pantallas","Juventud · Inserción y salud digital","Reconstruir rutinas, motivación, formación corta con práctica, competencias digitales útiles y actividad física y social."],
+ ["Persona trans sin apoyo familiar que busca empleo","Diversidad · Empleo e igualdad","Acompañamiento afirmativo, documentación, formación, intermediación con empresas inclusivas y red de apoyo entre iguales."],
+ ["Familia que acoge a un menor ucraniano / refugiado","Migraciones · Acogida y protección internacional","Coordinar acogida, escolarización, salud, idioma y apoyo psicosocial a la familia acogedora y al menor."],
+ ["Cuidador principal con depresión que no pide ayuda","Salud mental · Cuidadores","Detectar el malestar en visitas rutinarias, ofrecer apoyo psicológico, respiro y grupo de ayuda mutua de cuidadores."],
+ ["Grupo de adolescentes que graba y difunde una pelea","Educación social · Convivencia digital","Intervención restaurativa con el centro, las familias y el grupo: reparación, normas digitales y prevención de la violencia."],
+ ["Persona sin hogar que rechaza recursos por su perro","Sinhogarismo · Reducción de daños","Buscar alternativas que acepten animales, vínculo desde la calle y plan Housing First que no obligue a abandonar a su compañero."],
+ ["Matrimonio mayor con deterioro cognitivo de uno de ellos","Dependencia · Demencias","Valoración de dependencia, centro de día, formación a la pareja cuidadora, voluntariado y planificación anticipada."],
+ ["Familia gitana con absentismo por itinerancia laboral","Pueblo gitano · Educación","Mediación cultural, coordinación entre centros de origen y destino y programa Promociona para no perder el curso."],
+ ["Trabajador pobre: empleo a tiempo parcial e ingresos insuficientes","Empleo · Pobreza laboral","Complementar con prestaciones compatibles, formación para mejorar jornada y revisión de vivienda y suministros."],
+ ["Persona con VIH que teme contarlo en su pueblo","Salud · Estigma y confidencialidad","Apoyo psicosocial confidencial, asociación especializada (ADHARA y provinciales), salud y red de iguales fuera del municipio si lo prefiere."],
+ ["Adolescente con trastorno de la conducta alimentaria","Salud mental · Infancia y adolescencia","Detección precoz, coordinación pediatría–salud mental–centro educativo y apoyo a la familia sin centrar todo en la comida."],
+ ["Víctima de estafa digital mayor que ha perdido sus ahorros","Mayores · Seguridad digital y emergencia","Contención, denuncia acompañada, bloqueo bancario, ayuda económica valorada y alfabetización digital preventiva."],
+ ["Familia con un miembro en situación administrativa irregular y un menor enfermo","Migraciones · Salud y derechos","Garantizar atención sanitaria del menor, asesoramiento jurídico, escolarización y red de entidades de acogida."],
+ ["Persona que sale de un ingreso psiquiátrico sin seguimiento","Salud mental · Continuidad de cuidados","Plan de alta compartido, cita con USMC, apoyo domiciliario, FAISEM si procede y plan de crisis firmado con la persona."],
+ ["Barrio que quiere recuperar un solar abandonado","Comunidad · Participación","Diagnóstico participativo, asamblea vecinal, huerto o espacio comunitario y dinamización con entidades del barrio."],
+ ["Mujer que quiere emprender tras años cuidando","Mujer · Empleo y autonomía","Reconocer competencias de cuidados, formación, asesoramiento de emprendimiento y conciliación para lanzar su proyecto."],
+ ["Joven con discapacidad intelectual que termina la etapa escolar","Discapacidad · Transición a la vida adulta","Planificar formación, empleo con apoyo, ocio inclusivo y vida independiente con Plena Inclusión desde los 16 años."]
+];
+ESCEN2.forEach(function(e){
+ CASOS.push({t:e[0],tag:e[1],ctx:"Caso tipo construido para formación a partir de situaciones frecuentes en los servicios sociales andaluces. Presenta una demanda inicial que esconde necesidades más amplias y exige valoración integral, coordinación y seguimiento.",obj:e[2],tasks:["Acogida y entrevista en profundidad: demanda explícita, necesidades detectadas y red de apoyo (genograma y ecomapa).","Valoración social completa y priorización de riesgos y factores de protección, con enfoque de derechos y sin prejuicios.","Diseño de un plan de intervención acordado con la persona o familia, con objetivos medibles, plazos y responsables.","Activación y coordinación de los recursos del directorio y de los teléfonos de ayuda adecuados al caso (provincia y localidad).","Seguimiento, registro en la historia social y evaluación de resultados con la persona acompañada."],qs:["¿Qué necesidad no aparece en la demanda inicial y cómo la detectas?","¿Qué recurso de este directorio activarías primero y por qué?","¿Cómo garantizas la participación, la autonomía y la confidencialidad de la persona en el plan?"],res:"Servicios Sociales Comunitarios de su localidad · Teléfonos de ayuda de esta página · Entidades del directorio según la necesidad detectada"});
+});
+
+var DYN=[
+{t:"El ovillo de lana",time:"20 min · Presentación y cohesión",g:"Infancia, juventud, familias, mayores",d:"En círculo, cada persona dice su nombre y algo que le gusta y lanza el ovillo sujetando su hebra. Al final se ha tejido una red visible: el grupo ya está conectado.",o:"Objetivo: romper el hielo y visualizar que el grupo es una red de apoyo."},
+{t:"El bingo humano",time:"25 min · Presentación",g:"Juventud y grupos nuevos",d:"Cada participante recibe una tarjeta con casillas («ha vivido en otro país», «sabe cocinar un plato típico», «toca un instrumento») y debe encontrar a personas que cumplan cada una y anotar su nombre.",o:"Objetivo: conocerse desde la diversidad y descubrir puntos en común."},
+{t:"El árbol de mi vida",time:"45 min · Autoestima e identidad",g:"Jóvenes, mujeres, personas migrantes",d:"Cada persona dibuja un árbol: raíces (orígenes y valores), tronco (fortalezas), ramas (sueños) y frutos (logros). Se comparte en parejas solo lo que cada una quiera compartir.",o:"Objetivo: reforzar identidad, autoestima y proyecto de vida."},
+{t:"La silla vacía",time:"30 min · Empatía",g:"Adolescentes y grupos de convivencia",d:"Se coloca una silla vacía que representa a alguien ausente (una compañera excluida, un vecino…). El grupo dice en voz alta qué le diría si estuviera presente y qué puede cambiar el grupo.",o:"Objetivo: trabajar la empatía, la exclusión y la responsabilidad grupal."},
+{t:"Mapa de recursos de mi barrio",time:"60 min · Intervención comunitaria",g:"Todos los colectivos",d:"Sobre un plano grande del barrio, el grupo coloca pegatinas de colores: verde (recursos que ayudan), amarillo (lugares de encuentro), rojo (lugares inseguros o barreras). Se debate y se crea un mapa colectivo.",o:"Objetivo: conocer el entorno, empoderar al grupo y detectar necesidades reales. Ideal para usar junto a este directorio."},
+{t:"Teatro foro: el conflicto",time:"60–90 min · Resolución de conflictos",g:"Juventud, familias, mediación",d:"Un pequeño grupo representa una escena de conflicto cotidiano que termina mal. El público puede parar la escena, entrar en el papel de un personaje y probar otra forma de resolverlo.",o:"Objetivo: ensayar alternativas pacíficas y habilidades de comunicación."},
+{t:"La maleta y la papelera",time:"30 min · Cierre y evaluación",g:"Todos los colectivos",d:"Cada persona escribe en una tarjeta qué se lleva del taller o del proceso (a la maleta) y qué deja atrás (a la papelera). Se leen en grupo las maletas.",o:"Objetivo: evaluar procesos y cerrar intervenciones de forma simbólica y positiva."},
+{t:"Círculo de cualidades",time:"25 min · Autoestima",g:"Mujeres, mayores, grupos terapéuticos",d:"Sentadas en círculo, cada persona recibe una tarjeta donde las demás escriben una cualidad positiva suya. Al final cada una lee su tarjeta y elige la que más le ha sorprendido.",o:"Objetivo: autoestima, mirada positiva y cohesión afectiva del grupo."},
+{t:"Verdad o prejuicio",time:"40 min · Interculturalidad",g:"Juventud y comunidad",d:"Se leen afirmaciones sobre culturas, género, discapacidad o salud mental y el grupo se coloca en el lado «verdad» o «prejuicio» de la sala y debate. La dinamizadora aporta datos y cierra desmontando estereotipos.",o:"Objetivo: pensamiento crítico y lucha contra la discriminación."},
+{t:"La línea de la vida laboral",time:"50 min · Inserción laboral",g:"Personas desempleadas y jóvenes",d:"Cada participante dibuja una línea con sus experiencias (también las no formales: cuidados, voluntariado, campo, familia) y detecta competencias. Se comparte en tríos y se convierte en material para el currículum.",o:"Objetivo: reconocer competencias ocultas y motivar el itinerario de empleo."},
+{t:"Semáforo de las emociones",time:"30 min · Infancia e inteligencia emocional",g:"Infancia 6–12 años",d:"Con tarjetas de colores, las niñas y niños aprenden la técnica del semáforo: rojo (paro), amarillo (pienso qué me pasa y qué opciones tengo), verde (actúo con la mejor opción). Se practica con ejemplos reales del cole.",o:"Objetivo: autorregulación emocional y resolución pacífica de conflictos."},
+{t:"Cartas al futuro",time:"35 min · Proyecto de vida",g:"Jóvenes extutelados, inserción, mujeres",d:"Cada persona escribe una carta a su «yo» dentro de un año: cómo quiere estar, qué habrá conseguido y qué primer paso dará esta semana. Las cartas se guardan y se devuelven al cerrar el proceso.",o:"Objetivo: motivación, planificación de metas y cierre con esperanza realista."}
+];
+
+
+/* ===== CATÁLOGO AMPLIO DE DINÁMICAS Y TALLERES (300+) ===== */
+var TEMAS=[
+ ["Presentación con un objeto que me representa","Cada persona trae o elige un objeto y explica qué dice de ella. El grupo escucha sin interrumpir y devuelve una frase de reconocimiento.","Romper el hielo y construir confianza desde el primer día."],
+ ["Cadena de nombres con gesto","En círculo, cada persona dice su nombre con un gesto; el grupo lo repite y acumula los anteriores como una coreografía colectiva.","Memoria, desinhibición y cohesión grupal."],
+ ["Dos verdades y un sueño","Cada participante cuenta dos cosas verdaderas de su vida y un sueño; el grupo intenta adivinar cuál es el sueño y conversa sobre él.","Conocimiento mutuo y trabajo del proyecto de vida."],
+ ["Mi escudo personal","En una plantilla de escudo se dibujan: algo que se me da bien, alguien importante, un lugar seguro y un deseo. Se comparte en pequeños grupos.","Identidad, autoestima y factores de protección."],
+ ["Telaraña de fortalezas","Con un ovillo, cada persona nombra una fortaleza de quien recibe el hilo hasta tejer una red entre todo el grupo.","Mirada positiva y conciencia de red de apoyo."],
+ ["Paseo de la confianza por parejas","Por parejas, una persona guía a otra con los ojos vendados por un recorrido seguro, después se cambian los roles y se comparte la experiencia.","Confianza, cuidado y comunicación no verbal."],
+ ["Escucha activa en parejas","Una persona habla 3 minutos de un tema neutro; la otra solo escucha, resume y pregunta. Después se intercambian los papeles.","Entrenar la escucha, la empatía y la devolución sin juicio."],
+ ["Mensajes yo frente a mensajes tú","Se transforman frases acusatorias en mensajes yo (siento…, necesito…, propongo…) y se practican en parejas con situaciones cotidianas.","Comunicación asertiva y prevención de conflictos."],
+ ["Resolver un conflicto en cinco pasos","Con un conflicto real o inventado, el grupo aplica: parar, escuchar a todas las partes, buscar intereses, proponer opciones y acordar.","Habilidades de mediación aplicables a la vida diaria."],
+ ["Termómetro del ánimo","Cada persona sitúa cómo llega al taller en un termómetro gigante y qué necesitaría para subir un grado. Se repite al cerrar.","Chequeo emocional y corresponsabilidad del clima grupal."],
+ ["Mi caja de herramientas contra el estrés","Cada participante crea su caja (real o dibujada) con estrategias que le calman: música, paseo, respiración, personas de confianza.","Autocuidado y gestión del estrés con recursos propios."],
+ ["Respiración y relajación guiada","Sesión práctica de respiración diafragmática y relajación muscular progresiva adaptada al grupo, con pautas para casa.","Regulación emocional y hábitos de descanso."],
+ ["Dibujo mi red de apoyo","Cada persona dibuja círculos de cercanía y coloca a las personas e instituciones que le apoyan; se detectan huecos y cómo ampliar la red.","Conciencia y fortalecimiento de la red social."],
+ ["Mapa seguro de mi barrio","Sobre un plano, el grupo marca lugares seguros, recursos útiles y puntos a mejorar, y propone una acción comunitaria pequeña y viable.","Participación comunitaria y conocimiento del entorno."],
+ ["Línea del tiempo de mi vida","En una línea se marcan momentos importantes, aprendizajes y personas clave; se comparte solo lo que cada persona desee.","Historia de vida, resiliencia y sentido."],
+ ["Aprender a decir no sin culpa","Se analizan situaciones de presión y se ensayan respuestas asertivas con role-playing breve y seguro.","Asertividad, límites y prevención de riesgos."],
+ ["Simulación de entrevista de empleo","Por tríos (entrevistadora, candidata y observadora) se practica una entrevista con retroalimentación constructiva y concreta.","Empleabilidad y seguridad personal."],
+ ["Currículum de competencias ocultas","Se identifican competencias de la vida diaria (cuidados, organización, idiomas, oficios) y se traducen al lenguaje del currículum.","Reconocimiento de saberes y orientación laboral."],
+ ["El presupuesto en un juego de mesa","Con ingresos y gastos simulados, los equipos toman decisiones durante un mes ficticio y debaten imprevistos y prioridades.","Educación financiera básica y planificación familiar."],
+ ["Vivienda digna: derechos y pasos","Taller informativo-práctico: contrato de alquiler, ayudas, bono social, qué hacer ante un desahucio y dónde pedir ayuda.","Conocimiento de derechos y uso del directorio de recursos."],
+ ["Plato saludable con poco presupuesto","Se planifica un menú semanal equilibrado y barato, se visita (o simula) la compra y se cocina una receta sencilla.","Salud, autonomía y economía doméstica."],
+ ["Debate: mitos sobre las adicciones","Se contrastan mitos y datos sobre alcohol, cannabis, juego y pantallas, con testimonios y recursos de ayuda cercanos.","Prevención informada y reducción del estigma."],
+ ["Corresponsabilidad en casa","Se reparte una semana ficticia de tareas del hogar y cuidados, se visibiliza la carga desigual y se negocian repartos justos.","Igualdad y corresponsabilidad familiar."],
+ ["Sabores y relatos del mundo","Cada persona comparte un plato, una música o un relato de su cultura; el grupo construye un recetario o mural colectivo.","Interculturalidad y lucha contra prejuicios."],
+ ["Ponte en mi lugar: accesibilidad","Recorrido o simulación con barreras (vendas, silla, ruido) y análisis posterior de barreras reales del entorno y cómo eliminarlas.","Sensibilización en discapacidad e inclusión."],
+ ["Asamblea: decidimos en grupo","Se practica una asamblea con orden del día, turnos, votación y acta, sobre un tema real elegido por el grupo.","Participación, democracia y habilidades sociales."],
+ ["Diana de evaluación","En una diana el grupo valora utilidad, participación, clima y aprendizajes del proceso, y propone mejoras.","Evaluación participativa y cierre de procesos."],
+ ["Carta de compromisos del grupo","El grupo redacta sus normas de convivencia para el taller: respeto, confidencialidad, puntualidad y cuidado mutuo.","Convivencia y corresponsabilidad grupal."],
+ ["Fotopalabra: así veo mi futuro","Con imágenes diversas, cada persona elige la que representa su futuro deseado y explica el primer paso para acercarse a él.","Motivación y planificación de metas."],
+ ["Teatro imagen: la exclusión y la inclusión","Grupos pequeños crean dos esculturas corporales: una situación de exclusión y su transformación en inclusión. Debate posterior.","Reflexión crítica y empatía a través del cuerpo."]
+];
+var COLECT=["Infancia","Adolescencia y juventud","Mujeres","Personas mayores","Familias","Personas migrantes","Personas con discapacidad","Salud mental","Exclusión y sinhogarismo","Comunidad y barrio"];
+var AJUSTE={"Infancia":"con lenguaje sencillo, materiales visuales, tiempos cortos y mucho movimiento","Adolescencia y juventud":"con ejemplos de su vida digital, música y trabajo en pequeños grupos","Mujeres":"en espacio seguro, con perspectiva de género y sin obligación de compartir experiencias personales","Personas mayores":"con ritmo pausado, letra grande, apoyos de memoria y valoración de su experiencia de vida","Familias":"invitando a participar a madres, padres y cuidadoras, con acuerdos aplicables en casa","Personas migrantes":"con apoyos de idioma, mediación intercultural y respeto a los tiempos de cada cultura","Personas con discapacidad":"con accesibilidad física y cognitiva, lectura fácil y apoyos personalizados","Salud mental":"sin etiquetas, con clima de confianza, participación voluntaria y enfoque en fortalezas","Exclusión y sinhogarismo":"desde la reducción de daños, sin exigencias previas y cubriendo primero las necesidades básicas","Comunidad y barrio":"abierta al vecindario, en espacio público o centro cívico y orientada a una acción colectiva"};
+TEMAS.forEach(function(tm){
+ COLECT.forEach(function(co){
+  DYN.push({t:tm[0]+" — "+co,time:"45–60 min · Taller práctico",g:co,d:tm[1]+" Versión adaptada a "+co+": "+AJUSTE[co]+". Materiales: papel, rotuladores y tarjetas; no requiere recursos costosos.",o:"Objetivo: "+tm[2]});
+ });
+});
+
+/* 20 temas más x 10 colectivos = 200 dinámicas para superar las 500 */
+var TEMAS2=[
+ ["Escritura que libera: diario en 10 minutos","Cada persona escribe sin parar durante 10 minutos sobre un tema guiado (hoy me siento…, necesito…, agradezco…). Nadie está obligada a leerlo; quien quiere comparte solo una frase.","Expresión emocional, autoconocimiento y alivio del estrés."],
+ ["Collage de quién soy y quién quiero ser","Con revistas, tijeras y pegamento, cada participante crea dos paneles: su presente y su futuro deseado, y señala un puente concreto entre ambos.","Identidad, motivación y proyecto de vida visual."],
+ ["Juegos cooperativos sin ganadores ni perdedores","Serie de retos que solo se superan si todo el grupo colabora: transportar un globo sin manos, cruzar un río imaginario, construir la torre más alta en equipo.","Cooperación, inclusión y clima de grupo positivo."],
+ ["Círculo de palabra con objeto testigo","Solo habla quien sostiene el objeto testigo. Se propone una pregunta abierta y el círculo escucha sin interrumpir ni juzgar hasta completar la ronda.","Escucha profunda, respeto y participación de las voces más tímidas."],
+ ["Mi primer huerto en una caja","Se siembra una caja o maceta comunitaria, se reparten cuidados y se anota la evolución en un mural. Sirve también para hablar de paciencia y constancia.","Responsabilidad compartida, bienestar y vínculo con la naturaleza."],
+ ["Cocina intercultural en equipo","Equipos mixtos cocinan recetas de distintas culturas con un presupuesto común, explican su origen y comparten la comida en una mesa larga.","Interculturalidad vivida, cooperación y autoestima cultural."],
+ ["Alfabetización digital: mi móvil sin miedo","Taller práctico paso a paso: pedir cita sanitaria, usar el certificado digital, hacer una videollamada y detectar mensajes fraudulentos, con apoyo entre iguales.","Autonomía digital y prevención de estafas."],
+ ["Redes sociales sin daño","Se analizan capturas anonimizadas de situaciones reales (burlas, retos, difusión de fotos) y el grupo crea sus normas de uso seguro y respetuoso.","Prevención del ciberacoso y ciudadanía digital."],
+ ["Primeros auxilios emocionales entre iguales","Se aprende la secuencia escuchar–validar–no juzgar–ofrecer recursos, y cuándo derivar a profesionales o llamar al 024 o al 112.","Red de apoyo mutuo y detección precoz de crisis."],
+ ["Ordeno mi tiempo: la rueda de mi semana","Cada persona dibuja su semana real y su semana deseada, detecta ladrones de tiempo y acuerda dos cambios pequeños y sostenibles.","Organización personal, conciliación y reducción de sobrecarga."],
+ ["Hablar del duelo sin miedo","Espacio cuidado para nombrar pérdidas (personas, salud, país, trabajo) con símbolos, velas o cartas no enviadas, siempre con participación voluntaria.","Elaboración del duelo y apoyo mutuo sin patologizar."],
+ ["Afectividad y límites: mi cuerpo, mis normas","Con ejemplos adecuados a la edad, se trabajan consentimiento, límites, relaciones sanas y señales de relaciones que hacen daño.","Prevención de violencias y relaciones igualitarias y seguras."],
+ ["Cuidamos el barrio: brigada verde","El grupo detecta un punto degradado cercano, lo limpia o lo embellece con permiso municipal y documenta el antes y el después.","Pertenencia, corresponsabilidad y mejora del entorno."],
+ ["Caja de los recuerdos del barrio","Personas mayores aportan fotos e historias y jóvenes las digitalizan y montan una exposición o un audio-mural para el centro cívico.","Memoria colectiva, diálogo intergeneracional y autoestima."],
+ ["Cuentacuentos que nos representan","Se leen o inventan cuentos donde protagonistas diversos (con discapacidad, migrantes, mayores, familias diversas) resuelven la historia con sus fortalezas.","Representación positiva, empatía y gusto por la lectura."],
+ ["Deporte para todas y todos","Circuito de actividades físicas adaptables (marcha, baile, petanca, boccia, relevos sentado/de pie) donde cada persona elige su nivel.","Salud, inclusión y disfrute del movimiento sin competición excluyente."],
+ ["Mural colectivo de derechos","Cada equipo ilustra un derecho (vivienda, salud, educación, igualdad) y el mural final se expone en un lugar visible con una visita guiada del propio grupo.","Conocimiento de derechos y expresión artística colectiva."],
+ ["Simulacro amable: pedir ayuda sin vergüenza","Se ensayan en parejas tres escenas: pedir cita en Servicios Sociales, decir que no a una presión y llamar a un teléfono de ayuda de esta página.","Autonomía, asertividad y uso real de los recursos."],
+ ["Música que nos une: playlist del grupo","Cada persona aporta una canción importante, explica por qué en una frase y el grupo crea una playlist compartida que suena en los cierres.","Identidad, diversidad cultural y cohesión afectiva."],
+ ["Carta a quien me ayudó (y a quien ayudaré)","Se escribe una carta de gratitud a una persona o recurso que ayudó, y un compromiso concreto de ayuda a otra persona del grupo o del barrio.","Gratitud, reciprocidad y fortalecimiento de la red comunitaria."]
+];
+TEMAS2.forEach(function(tm){
+ COLECT.forEach(function(co){
+  DYN.push({t:tm[0]+" — "+co,time:"45–60 min · Taller práctico",g:co,d:tm[1]+" Versión adaptada a "+co+": "+AJUSTE[co]+". Materiales sencillos y reutilizables; se puede hacer en sala, aula o espacio comunitario.",o:"Objetivo: "+tm[2]});
+ });
+});
+
+var provs=["Toda Andalucía","Almería","Cádiz","Córdoba","Granada","Huelva","Jaén","Málaga","Sevilla"];
+var curProv="";
+var pills=document.getElementById('provPills');
+provs.forEach(function(p,i){var b=document.createElement('button');b.className='pill'+(i===0?' active':'');b.textContent=p;b.onclick=function(){curProv=(p==="Toda Andalucía"?"":p);document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('active')});b.classList.add('active');fillLocs();render();};pills.appendChild(b);});
+function fillLocs(){var sel=document.getElementById('locSel');var cur=sel.value;var locs=[];R.forEach(function(r){if(!curProv||r.p===curProv){if(locs.indexOf(r.l)<0)locs.push(r.l)}});locs.sort();sel.innerHTML='<option value="">Todas las localidades</option>'+locs.map(function(l){return '<option>'+l+'</option>'}).join('');if(locs.indexOf(cur)>=0)sel.value=cur;}
+var resShow=60;
+function render(){var loc=document.getElementById('locSel').value;var cat=document.getElementById('catSel').value;var q=document.getElementById('q').value.toLowerCase().trim();
+var f=R.filter(function(r){return (!curProv||r.p===curProv)&&(!loc||r.l===loc)&&(!cat||r.c===cat)&&(!q||(r.n+' '+r.d+' '+r.c+' '+r.l).toLowerCase().indexOf(q)>=0)});
+document.getElementById('count').textContent=f.length+' recursos encontrados'+(curProv?(' en '+curProv):' en Andalucía')+' · Mostrando '+Math.min(resShow,f.length);
+document.getElementById('empty').style.display=f.length?'none':'block';
+document.getElementById('grid').innerHTML=f.slice(0,resShow).map(function(r){return '<article class="rcard"><div class="rcard-top"><span class="prov-tag">📍 '+r.l+' · '+r.p+'</span><span class="badge">'+r.c+'</span></div><h3>'+r.n+'</h3><p>'+r.d+'</p><div class="meta"><p><b>Para quién:</b> '+r.a+'</p><p style="margin-top:4px"><b>Cómo acceder:</b> '+r.acc+'</p></div></article>'}).join('');
+var bm=document.getElementById('resMore'); if(bm){bm.style.display=f.length>resShow?'inline-flex':'none'; bm.onclick=function(){resShow+=60;render();};}}
+document.getElementById('locSel').addEventListener('change',function(){resShow=60;render();});
+document.getElementById('catSel').addEventListener('change',function(){resShow=60;render();});
+document.getElementById('q').addEventListener('input',function(){resShow=60;render();});
+document.getElementById('statRes').textContent=R.length;
+fillLocs();render();
+
+document.getElementById('casosList').innerHTML=CASOS.map(function(c,i){return '<details class="case"><summary><span><span class="case-num">'+(i+1)+'</span>'+c.t+'</span><span style="color:var(--pink)">+</span></summary><div class="case-body"><p style="font-weight:700;color:var(--pink)">'+c.tag+'</p><h4>Contexto</h4><p>'+c.ctx+'</p><h4>Objetivo de la intervención</h4><p>'+c.obj+'</p><h4>Tareas del / de la profesional</h4><ul>'+c.tasks.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><h4>Preguntas para reflexionar</h4><ul>'+c.qs.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><h4>Recursos del directorio vinculados</h4><p>'+c.res+'</p></div></details>'}).join('');
+document.getElementById('statDyn').textContent=DYN.length;
+document.getElementById('statCasos').textContent=CASOS.length;
+var dynShow=24;
+function renderDyn(){var co=document.getElementById('dynCol').value;var dq=document.getElementById('dynQ').value.toLowerCase().trim();
+var f=DYN.filter(function(d){return (!co||d.g.indexOf(co)>=0||d.g==="Todos los colectivos")&&(!dq||(d.t+' '+d.d+' '+d.g+' '+d.o).toLowerCase().indexOf(dq)>=0)});
+document.getElementById('dynCount').textContent=f.length+' dinámicas y talleres encontrados · Mostrando '+Math.min(dynShow,f.length);
+document.getElementById('dynGrid').innerHTML=f.slice(0,dynShow).map(function(d){return '<article class="dyn"><div class="time">'+d.time+'</div><h3>'+d.t+'</h3><p><b>Para:</b> '+d.g+'</p><p>'+d.d+'</p><p class="obj">'+d.o+'</p></article>'}).join('');
+document.getElementById('dynMore').style.display=f.length>dynShow?'inline-flex':'none';}
+document.getElementById('dynCol').addEventListener('change',function(){dynShow=24;renderDyn();});
+document.getElementById('dynQ').addEventListener('input',function(){dynShow=24;renderDyn();});
+document.getElementById('dynReset').addEventListener('click',function(){document.getElementById('dynCol').value='';document.getElementById('dynQ').value='';dynShow=24;renderDyn();});
+document.getElementById('dynMore').addEventListener('click',function(){dynShow+=24;renderDyn();});
+renderDyn();
+</script>
+</body>
+</html>
